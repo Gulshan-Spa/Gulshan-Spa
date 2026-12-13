@@ -33,27 +33,19 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
     body {
       background: #0c0514;
       color: #ffffff;
       font-family: 'Hind Siliguri', 'Poppins', sans-serif;
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: 110px;
       overflow-x: hidden;
       -webkit-user-select: none;
       user-select: none;
     }
-    input, textarea, select {
-      -webkit-user-select: text;
-      user-select: text;
-    }
+    input, textarea, select { -webkit-user-select: text; user-select: text; }
     a { text-decoration: none; color: inherit; }
     button, input, select, textarea { font-family: inherit; }
 
@@ -69,11 +61,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
 
-    .spa-wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 12px 12px 28px;
-    }
+    .spa-wrap { max-width: 960px; margin: 0 auto; padding: 12px 12px 28px; }
 
     /* Sticky Header */
     .spa-header {
@@ -93,36 +81,10 @@
       margin-bottom: 14px;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
     }
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-      cursor: pointer;
-      user-select: none;
-    }
-    .brand-icon {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      color: #d8b4fe;
-      filter: drop-shadow(0 0 6px rgba(192, 132, 252, 0.65));
-    }
-    .brand-title {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      color: #f5ebff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .brand-box { display: flex; align-items: center; gap: 7px; min-width: 0; cursor: pointer; user-select: none; }
+    .brand-icon { width: 22px; height: 22px; flex-shrink: 0; color: #d8b4fe; filter: drop-shadow(0 0 6px rgba(192, 132, 252, 0.65)); }
+    .brand-title { font-size: 15px; font-weight: 700; letter-spacing: 0.2px; color: #f5ebff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .lang-btn {
       background: rgba(168, 85, 247, 0.2);
       border: 1px solid rgba(192, 132, 252, 0.45);
@@ -161,7 +123,7 @@
       flex-shrink: 0;
     }
 
-    /* Live Open/Closed Strip */
+    /* Live BD Time Strip */
     .live-status-bar {
       display: flex;
       align-items: center;
@@ -175,29 +137,11 @@
       margin-bottom: 12px;
       font-size: 12px;
     }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      color: #4ade80;
-    }
+    .live-pill { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: #4ade80; }
     .live-pill.closed { color: #fb923c; }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 8px #4ade80;
-    }
-    .live-pill.closed .live-dot {
-      background: #fb923c;
-      box-shadow: 0 0 8px #fb923c;
-    }
-    .live-hours-txt {
-      color: #cbbfe0;
-      font-weight: 600;
-    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+    .live-pill.closed .live-dot { background: #fb923c; box-shadow: 0 0 8px #fb923c; }
+    .live-hours-txt { color: #cbbfe0; font-weight: 600; }
 
     /* Visitor Navigation Drawer */
     .nav-drawer {
@@ -220,25 +164,18 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 12px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       color: #f3e8ff;
       transition: background 0.2s;
     }
     .nav-link:hover { background: rgba(168, 85, 247, 0.18); }
 
-    /* Trust / Quick Info Bar */
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    @media (min-width: 640px) {
-      .trust-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    }
+    /* Trust Bar */
+    .trust-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    @media (min-width: 640px) { .trust-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
     .trust-pill {
       display: flex;
       align-items: center;
@@ -252,9 +189,86 @@
       color: #e9d5ff;
       line-height: 1.3;
     }
-    .trust-ico {
-      font-size: 16px;
-      flex-shrink: 0;
+    .trust-ico { font-size: 16px; flex-shrink: 0; }
+
+    /* Shared Feature Card */
+    .pkg-card, .booking-card, .room-card, .unique-card {
+      background: #170b24;
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+    }
+    .pkg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+    }
+    .pkg-title { font-size: 17px; font-weight: 700; color: #f5ebff; }
+    .pkg-offer {
+      font-size: 12px;
+      font-weight: 700;
+      color: #150826;
+      background: linear-gradient(90deg, #f3e8ff, #c084fc);
+      padding: 4px 11px;
+      border-radius: 20px;
+    }
+
+    /* Live Today's Slot Board */
+    .slots-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 640px) { .slots-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .slot-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(168, 85, 247, 0.22);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.12s;
+      text-align: left;
+    }
+    .slot-chip:active { transform: scale(0.97); }
+    .slot-chip.is-full { opacity: 0.55; cursor: not-allowed; }
+    .slot-time { font-size: 13px; font-weight: 700; color: #ffffff; }
+    .slot-status { font-size: 11px; font-weight: 700; }
+    .slot-status.avail { color: #4ade80; }
+    .slot-status.limited { color: #fde047; }
+    .slot-status.full { color: #f87171; }
+
+    /* 3-Tap Smart Package Matcher */
+    .matcher-step { margin-bottom: 12px; }
+    .matcher-q { font-size: 13px; font-weight: 700; color: #e9d5ff; margin-bottom: 7px; }
+    .matcher-opts { display: flex; flex-wrap: wrap; gap: 7px; }
+    .matcher-chip {
+      background: #0d0617;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #cbbfe0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+    .matcher-chip.active {
+      background: linear-gradient(90deg, #9333ea 0%, #6d28d9 100%);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .matcher-result {
+      display: none;
+      margin-top: 12px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      border-radius: 14px;
+      padding: 12px;
     }
 
     /* Telegram Promo Banner */
@@ -262,37 +276,25 @@
       background: linear-gradient(160deg, #1e2430 0%, #151924 100%);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 22px;
-      padding: 24px 18px;
+      padding: 22px 18px;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
     .tg-icon-wrap {
-      width: 60px;
-      height: 60px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: rgba(42, 171, 238, 0.15);
       border: 1px solid rgba(42, 171, 238, 0.38);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
     }
-    .tg-banner h2 {
-      font-size: 21px;
-      line-height: 1.35;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #ffffff;
-    }
+    .tg-banner h2 { font-size: 20px; line-height: 1.35; font-weight: 700; margin-bottom: 8px; color: #ffffff; }
     .tg-banner h2 span { color: #d8b4fe; }
-    .tg-banner p {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #b4b9c8;
-      max-width: 430px;
-      margin: 0 auto 16px;
-    }
+    .tg-banner p { font-size: 13px; line-height: 1.6; color: #b4b9c8; max-width: 430px; margin: 0 auto 14px; }
     .tg-btn {
       display: inline-flex;
       align-items: center;
@@ -300,28 +302,15 @@
       gap: 10px;
       background: linear-gradient(90deg, #9333ea 0%, #6d28d9 100%);
       color: #ffffff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
-      padding: 12px 26px;
+      padding: 11px 24px;
       border-radius: 50px;
       box-shadow: 0 6px 20px rgba(147, 51, 234, 0.45);
-      transition: transform 0.15s;
     }
-    .tg-btn:active { transform: scale(0.97); }
 
-    /* Room & Environment Photo Slider */
-    .room-card {
-      background: #170b24;
-      border: 1px solid rgba(168, 85, 247, 0.34);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 22px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
-    }
-    .slider-controls {
-      display: flex;
-      gap: 6px;
-    }
+    /* Room Slider */
+    .slider-controls { display: flex; gap: 6px; }
     .slider-arrow {
       width: 30px;
       height: 30px;
@@ -352,65 +341,14 @@
       overflow: hidden;
       border: 1px solid rgba(168, 85, 247, 0.25);
       background: #0d0617;
-      position: relative;
     }
-    @media (min-width: 640px) {
-      .room-slide { flex: 0 0 46%; }
-    }
-    .room-slide img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      display: block;
-    }
-    .room-cap {
-      padding: 8px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #e9d5ff;
-      background: rgba(20, 9, 32, 0.92);
-    }
+    @media (min-width: 640px) { .room-slide { flex: 0 0 46%; } }
+    .room-slide img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .room-cap { padding: 8px 11px; font-size: 12px; font-weight: 600; color: #e9d5ff; background: rgba(20, 9, 32, 0.92); }
 
-    /* Packages & Booking Cards */
-    .pkg-card, .booking-card {
-      background: #170b24;
-      border: 1px solid rgba(168, 85, 247, 0.34);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 22px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
-    }
-    .pkg-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(168, 85, 247, 0.2);
-    }
-    .pkg-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #f5ebff;
-    }
-    .pkg-offer {
-      font-size: 12px;
-      font-weight: 700;
-      color: #150826;
-      background: linear-gradient(90deg, #f3e8ff, #c084fc);
-      padding: 4px 11px;
-      border-radius: 20px;
-    }
-    .pkg-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-    @media (min-width: 640px) {
-      .pkg-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-    }
+    /* Packages */
+    .pkg-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) { .pkg-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
     .pkg-row {
       display: flex;
       align-items: center;
@@ -422,30 +360,10 @@
       padding: 10px 12px;
     }
     .pkg-meta { min-width: 0; flex: 1; }
-    .pkg-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.35;
-    }
-    .pkg-dur {
-      font-size: 12px;
-      color: #b7a6cf;
-      margin-top: 2px;
-    }
-    .pkg-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .pkg-price {
-      font-size: 14px;
-      font-weight: 700;
-      color: #d8b4fe;
-      white-space: nowrap;
-    }
+    .pkg-name { font-size: 14px; font-weight: 700; color: #ffffff; line-height: 1.35; }
+    .pkg-dur { font-size: 12px; color: #b7a6cf; margin-top: 2px; }
+    .pkg-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+    .pkg-price { font-size: 14px; font-weight: 700; color: #d8b4fe; white-space: nowrap; }
     .pkg-book-btn {
       display: inline-flex;
       align-items: center;
@@ -459,22 +377,10 @@
       border-radius: 20px;
     }
 
-    /* Smart Quick Booking Form */
-    .booking-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    @media (min-width: 640px) {
-      .booking-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .booking-sub {
-      font-size: 12px;
-      color: #b7a6cf;
-      margin-bottom: 12px;
-      line-height: 1.5;
-    }
+    /* Smart Booking & Callback Form */
+    .booking-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (min-width: 640px) { .booking-grid { grid-template-columns: repeat(3, 1fr); } }
+    .booking-sub { font-size: 12px; color: #b7a6cf; margin-bottom: 12px; line-height: 1.5; }
 
     /* Section Heading, Search & Filter Tabs */
     .sec-head {
@@ -486,12 +392,7 @@
       border-left: 4px solid #a855f7;
       gap: 8px;
     }
-    .sec-head h1, .sec-head h2 {
-      font-size: 20px;
-      font-weight: 700;
-      font-family: 'Poppins', 'Hind Siliguri', sans-serif;
-      color: #f8f5ff;
-    }
+    .sec-head h1, .sec-head h2 { font-size: 20px; font-weight: 700; font-family: 'Poppins', 'Hind Siliguri', sans-serif; color: #f8f5ff; }
     .sec-count {
       font-size: 12px;
       font-weight: 600;
@@ -502,24 +403,9 @@
       border-radius: 20px;
       white-space: nowrap;
     }
-    .collection-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    @media (min-width: 640px) {
-      .collection-controls {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-    .search-box {
-      position: relative;
-      flex: 1;
-      max-width: 340px;
-    }
+    .collection-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    @media (min-width: 640px) { .collection-controls { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .search-box { position: relative; flex: 1; max-width: 340px; }
     .search-input {
       width: 100%;
       background: #170b24;
@@ -530,21 +416,8 @@
       font-size: 13px;
       outline: none;
     }
-    .search-input:focus { border-color: #c084fc; }
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 14px;
-      color: #a799ba;
-      pointer-events: none;
-    }
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: #a799ba; pointer-events: none; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
       background: #170b24;
       border: 1px solid rgba(168, 85, 247, 0.32);
@@ -554,30 +427,14 @@
       padding: 7px 14px;
       border-radius: 50px;
       cursor: pointer;
-      transition: all 0.15s;
     }
-    .filter-btn.active {
-      background: linear-gradient(90deg, #9333ea 0%, #6d28d9 100%);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(147, 51, 234, 0.35);
-    }
+    .filter-btn.active { background: linear-gradient(90deg, #9333ea 0%, #6d28d9 100%); border-color: transparent; color: #ffffff; }
 
     /* Profile Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      transition: filter 0.12s ease;
-    }
-    @media (min-width: 640px) {
-      .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    }
-    @media (min-width: 900px) {
-      .cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
+    .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; transition: filter 0.12s ease; }
+    @media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+    @media (min-width: 900px) { .cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-    /* Profile Card & Photo Protection */
     .profile-card {
       background: #170b24;
       border: 1px solid rgba(168, 85, 247, 0.28);
@@ -587,34 +444,68 @@
       flex-direction: column;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
     }
-    .photo-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: #231138;
-      overflow: hidden;
+    .photo-box { position: relative; width: 100%; aspect-ratio: 3 / 4; background: #231138; overflow: hidden; cursor: pointer; -webkit-touch-callout: none; }
+    .card-photo, .lb-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; pointer-events: none; -webkit-touch-callout: none; }
+    .lb-img { height: auto; max-height: 58vh; }
+
+    /* Shortlist Heart Button on Photo */
+    .fav-btn {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(12, 5, 20, 0.78);
+      color: #ffffff;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      user-select: none;
+      z-index: 4;
     }
-    .card-photo, .lb-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-      pointer-events: none;
-      -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-    .lb-img {
-      height: auto;
-      max-height: 58vh;
+    .fav-btn.saved {
+      background: rgba(225, 29, 72, 0.92);
+      border-color: #fda4af;
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.65);
     }
 
-    /* Watermark Overlay */
+    /* Floating Shortlist Bar */
+    .shortlist-bar {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 82px;
+      bottom: 18px;
+      max-width: 420px;
+      background: linear-gradient(90deg, #be123c 0%, #9333ea 100%);
+      color: #ffffff;
+      border-radius: 50px;
+      padding: 10px 14px;
+      z-index: 125;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .shortlist-bar.show { display: flex; }
+    .shortlist-info { font-size: 12px; font-weight: 700; line-height: 1.25; }
+    .shortlist-book-btn {
+      background: #ffffff;
+      color: #160a24;
+      border: none;
+      border-radius: 50px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .shortlist-clear { background: transparent; border: none; color: #ffe4e6; font-size: 16px; cursor: pointer; padding: 0 4px; }
+
+    /* Watermark & Privacy Shield */
     .wm-overlay {
       position: absolute;
       inset: 0;
@@ -634,18 +525,11 @@
       transform: rotate(-20deg);
       white-space: nowrap;
       text-align: center;
-      letter-spacing: 0.2px;
     }
-    .lb-wm .wm-line {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.3);
-    }
+    .lb-wm .wm-line { font-size: 13px; color: rgba(255, 255, 255, 0.3); }
 
-    /* Privacy Auto-Blur Shield */
     body.privacy-blurred .cards-grid,
-    body.privacy-blurred .lb-inner {
-      filter: blur(20px) brightness(0.45);
-    }
+    body.privacy-blurred .lb-inner { filter: blur(20px) brightness(0.45); }
     .privacy-notice {
       display: none;
       position: fixed;
@@ -661,7 +545,6 @@
       font-weight: 600;
       z-index: 260;
       pointer-events: none;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
       white-space: nowrap;
     }
     body.privacy-blurred .privacy-notice { display: block; }
@@ -675,11 +558,9 @@
       color: #ffffff;
       font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.4px;
       text-align: center;
       padding: 4px 0;
       transform: rotate(-45deg);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
       font-family: 'Poppins', sans-serif;
       line-height: 1.15;
       z-index: 3;
@@ -699,80 +580,20 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      letter-spacing: 0.3px;
       z-index: 3;
     }
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 6px #4ade80;
-    }
-    .status-badge.is-busy {
-      border-color: rgba(251, 146, 60, 0.55);
-      color: #fb923c;
-    }
-    .status-badge.is-busy .status-dot {
-      background: #fb923c;
-      box-shadow: 0 0 6px #fb923c;
-    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+    .status-badge.is-busy { border-color: rgba(251, 146, 60, 0.55); color: #fb923c; }
+    .status-badge.is-busy .status-dot { background: #fb923c; box-shadow: 0 0 6px #fb923c; }
 
-    .card-body {
-      padding: 10px 8px 12px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .p-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: #ffffff;
-      font-family: 'Poppins', 'Hind Siliguri', sans-serif;
-      margin-bottom: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .p-code {
-      font-size: 12px;
-      color: #a799ba;
-      font-family: 'Poppins', sans-serif;
-      margin-bottom: 9px;
-    }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-    .stat-item {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(168, 85, 247, 0.16);
-      border-radius: 8px;
-      padding: 5px 2px;
-    }
-    .stat-label {
-      display: block;
-      font-size: 9px;
-      color: #9e8fb5;
-      font-family: 'Poppins', sans-serif;
-    }
-    .stat-val {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: #f3e8ff;
-      font-family: 'Poppins', 'Hind Siliguri', sans-serif;
-      margin-top: 1px;
-    }
-    .card-cta-row {
-      margin-top: auto;
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .card-body { padding: 10px 8px 12px; text-align: center; display: flex; flex-direction: column; flex: 1; }
+    .p-name { font-size: 16px; font-weight: 700; color: #ffffff; font-family: 'Poppins', 'Hind Siliguri', sans-serif; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-code { font-size: 12px; color: #a799ba; font-family: 'Poppins', sans-serif; margin-bottom: 9px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 10px; }
+    .stat-item { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(168, 85, 247, 0.16); border-radius: 8px; padding: 5px 2px; }
+    .stat-label { display: block; font-size: 9px; color: #9e8fb5; font-family: 'Poppins', sans-serif; }
+    .stat-val { display: block; font-size: 11px; font-weight: 700; color: #f3e8ff; margin-top: 1px; }
+    .card-cta-row { margin-top: auto; display: flex; gap: 6px; align-items: center; }
     .book-btn {
       flex: 1;
       display: flex;
@@ -783,14 +604,11 @@
       color: #ffffff;
       font-size: 12px;
       font-weight: 600;
-      font-family: 'Poppins', 'Hind Siliguri', sans-serif;
       padding: 9px 8px;
       border-radius: 50px;
       border: none;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
     }
-    .book-btn:active { transform: scale(0.97); }
     .share-btn {
       width: 34px;
       height: 34px;
@@ -805,49 +623,18 @@
       justify-content: center;
       cursor: pointer;
     }
-    .share-btn:active { transform: scale(0.93); }
 
-    /* Reviews & FAQ Sections */
-    .info-section { margin-top: 26px; }
-    .review-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 640px) {
-      .review-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .review-card {
-      background: #170b24;
-      border: 1px solid rgba(168, 85, 247, 0.24);
-      border-radius: 16px;
-      padding: 14px;
-    }
-    .review-stars {
-      color: #facc15;
-      font-size: 13px;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-    }
-    .review-text {
-      font-size: 13px;
-      line-height: 1.55;
-      color: #dfd4f2;
-      margin-bottom: 8px;
-    }
-    .review-author {
-      font-size: 12px;
-      font-weight: 700;
-      color: #c084fc;
-    }
+    /* Reviews & FAQ */
+    .info-section { margin-top: 24px; }
+    .review-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .review-grid { grid-template-columns: repeat(3, 1fr); } }
+    .review-card { background: #170b24; border: 1px solid rgba(168, 85, 247, 0.24); border-radius: 16px; padding: 14px; }
+    .review-stars { color: #facc15; font-size: 13px; letter-spacing: 1px; margin-bottom: 6px; }
+    .review-text { font-size: 13px; line-height: 1.55; color: #dfd4f2; margin-bottom: 8px; }
+    .review-author { font-size: 12px; font-weight: 700; color: #c084fc; }
 
     .faq-list { display: grid; gap: 8px; }
-    .faq-item {
-      background: #170b24;
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      border-radius: 14px;
-      overflow: hidden;
-    }
+    .faq-item { background: #170b24; border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 14px; overflow: hidden; }
     .faq-item summary {
       list-style: none;
       padding: 13px 15px;
@@ -861,21 +648,9 @@
       gap: 10px;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after {
-      content: '+';
-      font-size: 18px;
-      color: #c084fc;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
+    .faq-item summary::after { content: '+'; font-size: 18px; color: #c084fc; font-weight: 700; flex-shrink: 0; }
     .faq-item[open] summary::after { content: '−'; }
-    .faq-ans {
-      padding: 10px 15px 13px;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #c4b5d9;
-      border-top: 1px solid rgba(168, 85, 247, 0.14);
-    }
+    .faq-ans { padding: 10px 15px 13px; font-size: 13px; line-height: 1.6; color: #c4b5d9; border-top: 1px solid rgba(168, 85, 247, 0.14); }
 
     /* Loading & Empty States */
     .state-box {
@@ -899,7 +674,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Lightbox Preview Modal */
+    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -912,22 +687,8 @@
       overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
-    .lb-inner {
-      width: 100%;
-      max-width: 400px;
-      background: #1a0d2b;
-      border: 1px solid rgba(168, 85, 247, 0.42);
-      border-radius: 20px;
-      overflow: hidden;
-      position: relative;
-      margin: auto;
-      transition: filter 0.12s ease;
-    }
-    .lb-img-wrap {
-      position: relative;
-      overflow: hidden;
-      -webkit-touch-callout: none;
-    }
+    .lb-inner { width: 100%; max-width: 400px; background: #1a0d2b; border: 1px solid rgba(168, 85, 247, 0.42); border-radius: 20px; overflow: hidden; position: relative; margin: auto; }
+    .lb-img-wrap { position: relative; overflow: hidden; -webkit-touch-callout: none; }
     .modal-close {
       position: absolute;
       top: 10px;
@@ -945,40 +706,12 @@
       justify-content: center;
       z-index: 5;
     }
-    .lb-footer {
-      padding: 14px 16px 16px;
-      text-align: center;
-    }
+    .lb-footer { padding: 14px 16px 16px; text-align: center; }
     .lb-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
     .lb-sub { font-size: 13px; color: #b7a6cf; margin-bottom: 12px; }
-    .lb-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .lb-wa {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #22c55e;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 11px;
-      border-radius: 50px;
-    }
-    .lb-share {
-      padding: 11px 14px;
-      border-radius: 50px;
-      border: 1px solid rgba(168, 85, 247, 0.5);
-      background: rgba(168, 85, 247, 0.2);
-      color: #f3e8ff;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .lb-actions { display: flex; gap: 8px; align-items: center; }
+    .lb-wa { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; background: #22c55e; color: #ffffff; font-size: 14px; font-weight: 700; padding: 11px; border-radius: 50px; }
+    .lb-share { padding: 11px 14px; border-radius: 50px; border: 1px solid rgba(168, 85, 247, 0.5); background: rgba(168, 85, 247, 0.2); color: #f3e8ff; font-size: 13px; font-weight: 700; cursor: pointer; }
 
     /* Floating WhatsApp */
     .wa-float {
@@ -1000,8 +733,8 @@
     /* Admin Modal & Dashboard */
     .admin-box {
       width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
+      max-width: 590px;
+      max-height: 92vh;
       background: #160a24;
       border: 1px solid rgba(168, 85, 247, 0.45);
       border-radius: 20px;
@@ -1011,24 +744,27 @@
       position: relative;
       margin: auto;
     }
-    .admin-head {
-      padding: 14px 16px;
-      background: #221038;
-      border-bottom: 1px solid rgba(168, 85, 247, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .admin-head { padding: 14px 16px; background: #221038; border-bottom: 1px solid rgba(168, 85, 247, 0.3); display: flex; align-items: center; justify-content: space-between; }
     .admin-head h3 { font-size: 17px; font-weight: 700; color: #f3e8ff; }
-    .admin-body { padding: 16px; overflow-y: auto; flex: 1; }
-    .form-group { margin-bottom: 12px; }
-    .form-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #d8b4fe;
-      margin-bottom: 5px;
+    .admin-body { padding: 14px; overflow-y: auto; flex: 1; }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      background: #0d0617;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(168, 85, 247, 0.25);
     }
+    .admin-tab-btn { background: transparent; border: none; color: #b7a6cf; font-size: 12px; font-weight: 700; padding: 9px 6px; border-radius: 9px; cursor: pointer; }
+    .admin-tab-btn.active { background: linear-gradient(90deg, #9333ea 0%, #6d28d9 100%); color: #ffffff; }
+    .admin-tab-pane { display: none; }
+    .admin-tab-pane.active { display: block; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: #d8b4fe; margin-bottom: 5px; }
     .form-input {
       width: 100%;
       background: #0d0617;
@@ -1044,174 +780,89 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-    /* Admin Analytics Grid */
-    .analytics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .stat-card {
+    /* Feature Toggle Switches in Admin */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       background: #0d0617;
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
+      border: 1px solid rgba(168, 85, 247, 0.24);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f3e8ff;
+      cursor: pointer;
     }
-    .stat-card-num {
-      font-size: 22px;
-      font-weight: 700;
-      color: #e9d5ff;
-      font-family: 'Poppins', sans-serif;
-    }
-    .stat-card-num.green { color: #4ade80; }
-    .stat-card-lbl {
-      font-size: 11px;
-      color: #a799ba;
-      margin-top: 2px;
-    }
+    .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #a855f7; cursor: pointer; }
 
-    .pkg-edit-box {
+    /* Admin Slot Editor Row */
+    .admin-slot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       background: #0d0617;
       border: 1px solid rgba(168, 85, 247, 0.25);
       border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-    .pkg-edit-num {
-      font-size: 12px;
-      font-weight: 700;
-      color: #d8b4fe;
-      margin-bottom: 6px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
     }
 
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(90deg, #9333ea 0%, #6d28d9 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-green {
-      width: 100%;
-      background: linear-gradient(90deg, #16a34a 0%, #15803d 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-sm {
-      border: none;
-      border-radius: 8px;
-      padding: 7px 9px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      color: #ffffff;
-    }
+    .analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .stat-card { background: #0d0617; border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .stat-card-num { font-size: 20px; font-weight: 700; color: #e9d5ff; font-family: 'Poppins', 'Hind Siliguri', sans-serif; }
+    .stat-card-num.green { color: #4ade80; }
+    .stat-card-num.gold { color: #facc15; }
+    .stat-card-lbl { font-size: 11px; color: #a799ba; margin-top: 2px; }
+
+    .repeat-check-hint { font-size: 12px; font-weight: 700; margin-top: 6px; padding: 6px 10px; border-radius: 8px; display: none; }
+    .repeat-check-hint.is-new { display: block; background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(96, 165, 250, 0.35); color: #93c5fd; }
+    .repeat-check-hint.is-repeat { display: block; background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(74, 222, 128, 0.45); color: #86efac; }
+
+    .crm-filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .crm-pill-btn { background: #0d0617; border: 1px solid rgba(168, 85, 247, 0.3); color: #cbbfe0; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 20px; cursor: pointer; }
+    .crm-pill-btn.active { background: #7e22ce; border-color: #a855f7; color: #ffffff; }
+
+    .crm-entry { background: #10071c; border: 1px solid rgba(168, 85, 247, 0.26); border-radius: 12px; padding: 10px 12px; margin-bottom: 9px; }
+    .crm-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .crm-name { font-size: 14px; font-weight: 700; color: #ffffff; }
+    .crm-amount { font-size: 15px; font-weight: 700; color: #4ade80; font-family: 'Poppins', sans-serif; }
+    .crm-meta { font-size: 12px; color: #cbbfe0; line-height: 1.45; margin-bottom: 7px; }
+    .crm-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 12px; margin-left: 5px; vertical-align: middle; }
+    .crm-badge.new { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.4); }
+    .crm-badge.repeat { background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.45); }
+
+    .pkg-edit-box { background: #0d0617; border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+    .pkg-edit-num { font-size: 12px; font-weight: 700; color: #d8b4fe; margin-bottom: 6px; }
+
+    .btn-primary { width: 100%; background: linear-gradient(90deg, #9333ea 0%, #6d28d9 100%); color: #ffffff; border: none; border-radius: 12px; padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn-green { width: 100%; background: linear-gradient(90deg, #16a34a 0%, #15803d 100%); color: #ffffff; border: none; border-radius: 12px; padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-sm { border: none; border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 600; cursor: pointer; color: #ffffff; display: inline-flex; align-items: center; gap: 4px; }
     .btn-purple-sm { background: #7e22ce; }
     .btn-edit-sm { background: #3b215e; }
     .btn-move-sm { background: #2c1747; border: 1px solid rgba(168, 85, 247, 0.35); }
     .btn-status-avail { background: #15803d; }
+    .btn-status-limited { background: #a16207; }
     .btn-status-busy { background: #c2410c; }
     .btn-red-sm { background: #b91c1c; }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid rgba(168, 85, 247, 0.45);
-      color: #e9d5ff;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      cursor: pointer;
-    }
+    .btn-outline { background: transparent; border: 1px solid rgba(168, 85, 247, 0.45); color: #e9d5ff; border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
 
-    .bulk-status-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .admin-card-section {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-    .admin-sec-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #f3e8ff;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .admin-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #10071c;
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      border-radius: 12px;
-      padding: 8px;
-      margin-bottom: 10px;
-    }
-    .admin-thumb {
-      width: 56px;
-      height: 72px;
-      border-radius: 8px;
-      object-fit: cover;
-      object-position: top;
-      background: #231138;
-      flex-shrink: 0;
-    }
-    .admin-room-thumb {
-      width: 78px;
-      height: 52px;
-      border-radius: 8px;
-      object-fit: cover;
-      background: #231138;
-      flex-shrink: 0;
-    }
+    .bulk-status-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .admin-card-section { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .admin-sec-title { font-size: 15px; font-weight: 700; color: #f3e8ff; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .admin-item { display: flex; align-items: center; gap: 10px; background: #10071c; border: 1px solid rgba(168, 85, 247, 0.25); border-radius: 12px; padding: 8px; margin-bottom: 10px; }
+    .admin-thumb { width: 56px; height: 72px; border-radius: 8px; object-fit: cover; object-position: top; background: #231138; flex-shrink: 0; }
+    .admin-room-thumb { width: 78px; height: 52px; border-radius: 8px; object-fit: cover; background: #231138; flex-shrink: 0; }
     .admin-info { flex: 1; min-width: 0; }
-    .admin-info-top {
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .admin-info-top { font-size: 14px; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .admin-info-sub { font-size: 11px; color: #a799ba; margin-bottom: 6px; }
     .admin-actions { display: flex; flex-wrap: wrap; gap: 5px; }
 
-    .progress-bar-wrap {
-      display: none;
-      margin-top: 10px;
-      background: #0d0617;
-      border-radius: 8px;
-      padding: 8px;
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      font-size: 12px;
-      color: #d8b4fe;
-      text-align: center;
-    }
+    .progress-bar-wrap { display: none; margin-top: 10px; background: #0d0617; border-radius: 8px; padding: 8px; border: 1px solid rgba(168, 85, 247, 0.3); font-size: 12px; color: #d8b4fe; text-align: center; }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 86px;
@@ -1236,13 +887,7 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .spa-footer {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 12px;
-      color: #7c6b96;
-      line-height: 1.6;
-    }
+    .spa-footer { text-align: center; margin-top: 28px; font-size: 12px; color: #7c6b96; line-height: 1.6; }
   </style>
 </head>
 <body id="top" oncontextmenu="return false;" ondragstart="return false;">
@@ -1282,8 +927,11 @@
     <!-- Visitor Menu -->
     <nav class="nav-drawer" id="navDrawer">
       <a class="nav-link" id="navHomeLink" href="#collectionSection" onclick="document.getElementById('navDrawer').classList.remove('open')">🏠 আজকের কালেকশন</a>
+      <a class="nav-link" id="navSlotLink" href="#liveSlotsSection" onclick="document.getElementById('navDrawer').classList.remove('open')">🕒 আজকের ফাঁকা স্লট</a>
       <a class="nav-link" id="navPkgLink" href="#packagesSection" onclick="document.getElementById('navDrawer').classList.remove('open')">💎 প্যাকেজ ও মূল্য তালিকা</a>
+      <a class="nav-link" id="navMatcherLink" href="#matcherSection" onclick="document.getElementById('navDrawer').classList.remove('open')">🎯 সেরা প্যাকেজ ফাইন্ডার</a>
       <a class="nav-link" id="navBookLink" href="#smartBookingSection" onclick="document.getElementById('navDrawer').classList.remove('open')">⚡ ফাস্ট বুকিং ফর্ম</a>
+      <a class="nav-link" id="navCbLink" href="#callbackSection" onclick="document.getElementById('navDrawer').classList.remove('open')">📞 কলব্যাক রিকোয়েস্ট</a>
       <a class="nav-link" id="navRoomLink" href="#roomGallerySection" style="display:none;" onclick="document.getElementById('navDrawer').classList.remove('open')">🛋️ স্পা রুম ও পরিবেশ</a>
       <a class="nav-link" id="navFaqLink" href="#faqSection" onclick="document.getElementById('navDrawer').classList.remove('open')">❓ সচরাচর জিজ্ঞাসা (FAQ)</a>
       <a class="nav-link" id="navTgLink" href="https://t.me/dailyservicereview" rel="noopener" target="_blank">✈️ টেলিগ্রাম চ্যানেল জয়েন করুন</a>
@@ -1296,27 +944,33 @@
       <div class="trust-pill"><span class="trust-ico">🔒</span><span id="trust1">নিরাপদ ও প্রাইভেট এসি রুম</span></div>
       <div class="trust-pill"><span class="trust-ico">📍</span><span id="trust2">গুলশান-২ প্রাইম লোকেশন</span></div>
       <div class="trust-pill"><span class="trust-ico">✨</span><span id="trust3">অভিজ্ঞ ও যত্নশীল থেরাপিস্ট</span></div>
-      <div class="trust-pill"><span class="trust-ico">⚡</span><span id="trust4">৩০ সেকেন্ডে দ্রুত বুকিং</span></div>
+      <div class="trust-pill"><span class="trust-ico">⚡</span><span id="trust4">কোনো অ্যাডভান্স চার্জ নেই</span></div>
+    </section>
+
+    <!-- Live Today's Slot Board -->
+    <section class="unique-card" id="liveSlotsSection">
+      <div class="pkg-top">
+        <h2 class="pkg-title" id="slotsHeading">🕒 আজকের ফাঁকা স্লট (লাইভ)</h2>
+        <span class="sec-count" id="slotsSubBadge">ট্যাপ করে স্লট বুক করুন</span>
+      </div>
+      <div class="slots-grid" id="publicSlotsGrid"></div>
     </section>
 
     <!-- Telegram Promo Banner -->
     <section class="tg-banner">
       <div class="tg-icon-wrap">
-        <svg fill="#2aabee" height="30" viewBox="0 0 24 24" width="30">
+        <svg fill="#2aabee" height="28" viewBox="0 0 24 24" width="28">
           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.01.06.03.24.01.38z"/>
         </svg>
       </div>
       <h2 id="tgTitle">আরো এক্সক্লুসিভ কালেকশন দেখতে আমাদের <span>টেলিগ্রামে</span> জয়েন করুন</h2>
       <p id="tgDesc">আমাদের লেটেস্ট এবং প্রিমিয়াম কালেকশনগুলোর আপডেট সবার আগে পেতে আজই অফিশিয়াল টেলিগ্রাম চ্যানেলে যুক্ত হোন।</p>
       <a class="tg-btn" id="bannerTgBtn" href="https://t.me/dailyservicereview" rel="noopener" target="_blank">
-        <svg fill="currentColor" height="20" viewBox="0 0 24 24" width="20">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.01.06.03.24.01.38z"/>
-        </svg>
-        <span id="tgBtnTxt">Join Telegram Channel</span>
+        <span id="tgBtnTxt">✈️ Join Telegram Channel</span>
       </a>
     </section>
 
-    <!-- Spa Room & Environment Slider (Shows when admin uploads photos) -->
+    <!-- Spa Room & Environment Slider -->
     <section class="room-card" id="roomGallerySection" style="display:none;">
       <div class="pkg-top">
         <h2 class="pkg-title" id="roomTitle">🛋️ আমাদের রুম ও নিরিবিলি পরিবেশ</h2>
@@ -1326,6 +980,40 @@
         </div>
       </div>
       <div class="room-slider" id="roomSlider"></div>
+    </section>
+
+    <!-- 3-Tap Smart Package Matcher -->
+    <section class="unique-card" id="matcherSection">
+      <div class="pkg-top">
+        <h2 class="pkg-title" id="matcherHeading">🎯 ৩-ট্যাপে আপনার জন্য সেরা প্যাকেজ</h2>
+        <span class="sec-count" id="matcherBadge">স্মার্ট সাজেশন</span>
+      </div>
+      <div class="matcher-step">
+        <div class="matcher-q" id="mq1">১. আজ আপনার কেমন রিল্যাক্সেশন দরকার?</div>
+        <div class="matcher-opts" id="mOptsNeed">
+          <button type="button" class="matcher-chip" data-val="stress">স্ট্রেস রিলিফ / অ্যারোমা</button>
+          <button type="button" class="matcher-chip" data-val="pain">ঘাড়-পিঠের ব্যথা / ডিপ টিস্যু</button>
+          <button type="button" class="matcher-chip" data-val="vip">VIP ফুল কমপ্লিট সেশন</button>
+          <button type="button" class="matcher-chip" data-val="quick">হাতে সময় কম / এক্সপ্রেস</button>
+        </div>
+      </div>
+      <div class="matcher-step">
+        <div class="matcher-q" id="mq2">২. কতক্ষণ সময় দিতে পারবেন?</div>
+        <div class="matcher-opts" id="mOptsTime">
+          <button type="button" class="matcher-chip" data-val="short">৩০–৪৫ মিনিট</button>
+          <button type="button" class="matcher-chip" data-val="hour">১ ঘণ্টা</button>
+          <button type="button" class="matcher-chip" data-val="long">৯০ মিনিট+</button>
+        </div>
+      </div>
+      <div class="matcher-step">
+        <div class="matcher-q" id="mq3">৩. পছন্দের বাজেট রেঞ্জ?</div>
+        <div class="matcher-opts" id="mOptsBudget">
+          <button type="button" class="matcher-chip" data-val="low">২,০০০ – ৪,৫০০ টাকা</button>
+          <button type="button" class="matcher-chip" data-val="mid">৫,০০০ – ৬,৫০০ টাকা</button>
+          <button type="button" class="matcher-chip" data-val="high">৭,০০০+ টাকা (VIP)</button>
+        </div>
+      </div>
+      <div class="matcher-result" id="matcherResultBox"></div>
     </section>
 
     <!-- Packages / Rate List Section -->
@@ -1363,14 +1051,13 @@
       </button>
     </section>
 
-    <!-- Collection Section -->
+    <!-- Collection Section (Includes ❤️ Shortlist) -->
     <section id="collectionSection">
       <div class="sec-head">
         <h1 id="collHeading">Book Today Collection</h1>
         <span class="sec-count" id="totalCount">Loading...</span>
       </div>
 
-      <!-- Search + Filter Controls -->
       <div class="collection-controls">
         <div class="search-box">
           <span class="search-icon">🔍</span>
@@ -1390,7 +1077,36 @@
       <div class="cards-grid" id="cardsGrid" style="display:none;"></div>
     </section>
 
-    <!-- Client Reviews (Dynamic from Admin) -->
+    <!-- Private 1-Tap Callback Request -->
+    <section class="unique-card info-section" id="callbackSection">
+      <div class="pkg-top">
+        <h2 class="pkg-title" id="cbHeading">📞 প্রাইভেট কলব্যাক রিকোয়েস্ট</h2>
+        <span class="sec-count" id="cbBadge">নম্বর সম্পূর্ণ গোপন</span>
+      </div>
+      <p class="booking-sub" id="cbSub">নিজে কল বা মেসেজ দিতে সংকোচ লাগলে আপনার নম্বর ও সুবিধামতো সময় দিন—আমাদের প্রতিনিধি গোপনে আপনাকে কল করে বুকিং কনফার্ম করবেন।</p>
+      <div class="booking-grid">
+        <div>
+          <label class="form-label" id="cbPhoneLbl" for="cbPhone">আপনার ফোন নম্বর *</label>
+          <input type="tel" id="cbPhone" class="form-input" placeholder="01XXXXXXXXX" />
+        </div>
+        <div>
+          <label class="form-label" id="cbNameLbl" for="cbName">আপনার নাম (ঐচ্ছিক)</label>
+          <input type="text" id="cbName" class="form-input" placeholder="যেমন: তানভীর" />
+        </div>
+        <div>
+          <label class="form-label" id="cbTimeLbl" for="cbTime">কখন কল করব?</label>
+          <select id="cbTime" class="form-input">
+            <option value="এখনই কল দিন">এখনই কল দিন</option>
+            <option value="৩০ মিনিট পর">৩০ মিনিট পর</option>
+            <option value="১ ঘণ্টা পর">১ ঘণ্টা পর</option>
+            <option value="সন্ধ্যার পর">সন্ধ্যার পর</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" id="cbSubmitBtn" class="btn-primary">📞 কলব্যাক রিকোয়েস্ট পাঠান</button>
+    </section>
+
+    <!-- Client Reviews -->
     <section class="info-section" id="reviewsSection">
       <div class="sec-head">
         <h2 id="revHeading">ক্লায়েন্টদের অভিজ্ঞতা</h2>
@@ -1413,6 +1129,13 @@
     </footer>
   </div>
 
+  <!-- Floating Shortlist Bar -->
+  <div class="shortlist-bar" id="shortlistBar">
+    <button type="button" class="shortlist-clear" id="shortlistClearBtn" title="Clear">×</button>
+    <div class="shortlist-info" id="shortlistInfoTxt">❤️ পছন্দের তালিকা (0)</div>
+    <button type="button" class="shortlist-book-btn wa-track-link" id="shortlistBookBtn">একসাথে বুক করুন ↗</button>
+  </div>
+
   <!-- Lightbox Modal -->
   <div class="modal-backdrop" id="lbModal">
     <div class="lb-inner">
@@ -1425,9 +1148,7 @@
         <div class="lb-title" id="lbTitle">Name</div>
         <div class="lb-sub" id="lbSub">Code: 101</div>
         <div class="lb-actions">
-          <a class="lb-wa wa-track-link" href="#" id="lbWa" rel="noopener" target="_blank">
-            WhatsApp-এ বুক করুন
-          </a>
+          <a class="lb-wa wa-track-link" href="#" id="lbWa" rel="noopener" target="_blank">WhatsApp-এ বুক করুন</a>
           <button type="button" class="lb-share" id="lbShareBtn">🔗 শেয়ার</button>
         </div>
       </div>
@@ -1445,7 +1166,7 @@
         <!-- Login View -->
         <div id="adminLoginView">
           <p style="font-size:13px; color:#c4b5fd; margin-bottom:14px; line-height:1.55;">
-            Firebase Authentication-এ তৈরি করা আপনার ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন। লগইন করার পর ছবি, রুম গ্যালারি, প্যাকেজ, নোটিশ বা রিভিউ বদলালে সাথে সাথে লাইভ আপডেট হবে।
+            Firebase Authentication-এ তৈরি করা আপনার ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন। এখান থেকেই কাস্টমার হিসাব, কলব্যাক রিকোয়েস্ট, ফাঁকা স্লট ও সব ফিচার নিয়ন্ত্রণ করতে পারবেন।
           </p>
           <div class="form-group">
             <label class="form-label">অ্যাডমিন ইমেইল</label>
@@ -1461,190 +1182,225 @@
 
         <!-- Dashboard View -->
         <div id="adminDashView" style="display:none;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <span style="font-size:12px; color:#4ade80; font-weight:600;">● লাইভ ক্লাউড + 🛡️ ফটো সুরক্ষা চালু</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-size:12px; color:#4ade80; font-weight:600;">● লাইভ ক্লাউড + 🛡️ সুরক্ষা চালু</span>
             <button type="button" id="logoutBtn" class="btn-outline">লগআউট</button>
           </div>
 
-          <!-- Live Visitor & Click Analytics -->
-          <div class="admin-card-section">
-            <div class="admin-sec-title">
-              <span>📊 লাইভ ভিজিটর ও বুকিং ক্লিক</span>
-              <span id="statDateLabel" style="font-size:11px; color:#d8b4fe;">আজ</span>
-            </div>
-            <div class="analytics-grid">
-              <div class="stat-card">
-                <div class="stat-card-num" id="statTodayVisits">0</div>
-                <div class="stat-card-lbl">আজকের ভিজিটর</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-num green" id="statTodayClicks">0</div>
-                <div class="stat-card-lbl">আজকের বুকিং ক্লিক</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-num" id="statTotalVisits">0</div>
-                <div class="stat-card-lbl">মোট ভিজিটর</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-card-num green" id="statTotalClicks">0</div>
-                <div class="stat-card-lbl">মোট বুকিং ক্লিক</div>
-              </div>
-            </div>
-            <p id="statRuleHint" style="font-size:11px; color:#a799ba; line-height:1.45;">
-              টিপস: নতুন ভিজিটর সংখ্যা না বাড়লে Firestore Rules-এ <code style="color:#e9d5ff;">analytics</code> কালেকশন পাবলিক রাইট অন করে দিন।
-            </p>
+          <!-- Admin Navigation Tabs -->
+          <div class="admin-tabs">
+            <button type="button" class="admin-tab-btn active" data-tab="tabAccounts">💰 কাস্টমার ও কল</button>
+            <button type="button" class="admin-tab-btn" data-tab="tabProfiles">📸 প্রোফাইল ও স্লট</button>
+            <button type="button" class="admin-tab-btn" data-tab="tabSettings">⚙️ ফিচার ও সেটিংস</button>
           </div>
 
-          <!-- Bulk Upload Section -->
-          <div class="admin-card-section">
-            <div class="admin-sec-title">
-              <span>📸 একসাথে ২৫+ ছবি আপলোড</span>
-              <span style="font-size:11px; color:#a799ba;">অটো কোডসহ</span>
+          <!-- TAB 1: CALLBACKS, CUSTOMER CRM & ANALYTICS -->
+          <div id="tabAccounts" class="admin-tab-pane active">
+            <!-- Incoming Private Callback Requests -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title">
+                <span>📞 কলব্যাক রিকোয়েস্ট (ইনবক্স)</span>
+                <span id="adminCbCount" style="font-size:12px; color:#fde047;">0 টি</span>
+              </div>
+              <div id="adminCbList"></div>
             </div>
-            <p style="font-size:12px; color:#b7a6cf; margin-bottom:10px;">
-              গ্যালারি থেকে একসাথে যত খুশি ছবি সিলেক্ট করুন—সবগুলো অটোমেটিক কমপ্রেস হয়ে লাইভ হয়ে যাবে। পরে নিচে থেকে নাম ও কোড এডিট করতে পারবেন।
-            </p>
-            <input type="file" id="bulkFileInput" accept="image/*" multiple style="display:none;" />
-            <button type="button" id="bulkUploadBtn" class="btn-green">
-              <span>+ গ্যালারি থেকে একসাথে ছবি সিলেক্ট করুন</span>
-            </button>
-            <div class="progress-bar-wrap" id="bulkProgress">আপলোড হচ্ছে...</div>
+
+            <!-- Revenue Summary Cards -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title">
+                <span>💰 আয় ও কাস্টমার রিপোর্ট</span>
+                <button type="button" id="exportCsvBtn" class="btn-outline">📥 Excel/CSV</button>
+              </div>
+              <div class="analytics-grid">
+                <div class="stat-card">
+                  <div class="stat-card-num green" id="crmTodayRev">৳0</div>
+                  <div class="stat-card-lbl">আজকের আয় (<span id="crmTodayCount">0</span> জন)</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-card-num gold" id="crmMonthRev">৳0</div>
+                  <div class="stat-card-lbl">এই মাসের আয় (<span id="crmMonthCount">0</span> জন)</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-card-num" id="crmTotalRev">৳0</div>
+                  <div class="stat-card-lbl">মোট আয় (<span id="crmTotalCount">0</span> ভিজিট)</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-card-num gold" id="crmRepeatCount">0</div>
+                  <div class="stat-card-lbl">রিপিট ভিজিট সংখ্যা</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Add New Customer Entry -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title"><span>➕ নতুন কাস্টমার এন্ট্রি (১০ সেকেন্ড)</span></div>
+              <div class="grid-2 form-group">
+                <div>
+                  <label class="form-label">তারিখ</label>
+                  <input type="date" id="crmDate" class="form-input" />
+                </div>
+                <div>
+                  <label class="form-label">কাস্টমারের নাম</label>
+                  <input type="text" id="crmName" class="form-input" placeholder="যেমন: তানভীর" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">ফোন নম্বর (অটো রিপিট চেক হবে)</label>
+                <input type="tel" id="crmPhone" class="form-input" placeholder="যেমন: 017XXXXXXXX" />
+                <div id="crmRepeatHint" class="repeat-check-hint"></div>
+              </div>
+              <div class="grid-2 form-group">
+                <div>
+                  <label class="form-label">প্যাকেজ</label>
+                  <select id="crmPackage" class="form-input"></select>
+                </div>
+                <div>
+                  <label class="form-label">মোট টাকা (৳)</label>
+                  <input type="number" id="crmAmount" class="form-input" placeholder="যেমন: 6000" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">নোট / থেরাপিস্ট কোড (ঐচ্ছিক)</label>
+                <input type="text" id="crmNote" class="form-input" placeholder="যেমন: Code 101, ১০% ডিসকাউন্ট" />
+              </div>
+              <button type="button" id="crmSaveBtn" class="btn-green">✅ কাস্টমার এন্ট্রি সেভ করুন</button>
+            </div>
+
+            <!-- Customer History List -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title">
+                <span>📋 কাস্টমার ও ভিজিট তালিকা</span>
+                <span id="crmFilteredSummary" style="font-size:12px; color:#4ade80;">৳0</span>
+              </div>
+              <div class="crm-filter-row">
+                <button type="button" class="crm-pill-btn active" data-crm-filter="TODAY">আজকে</button>
+                <button type="button" class="crm-pill-btn" data-crm-filter="MONTH">এই মাস</button>
+                <button type="button" class="crm-pill-btn" data-crm-filter="REPEAT">🔁 শুধু Repeat</button>
+                <button type="button" class="crm-pill-btn" data-crm-filter="ALL">সব</button>
+              </div>
+              <div class="form-group">
+                <input type="text" id="crmSearchInput" class="form-input" placeholder="🔍 নাম বা ফোন নম্বর লিখে খুঁজুন..." />
+              </div>
+              <div id="crmListWrap"></div>
+            </div>
+
+            <!-- Website Visitor Analytics -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title">
+                <span>📊 ওয়েবসাইট ভিজিটর ও বুকিং ক্লিক</span>
+                <span id="statDateLabel" style="font-size:11px; color:#d8b4fe;">আজ</span>
+              </div>
+              <div class="analytics-grid">
+                <div class="stat-card"><div class="stat-card-num" id="statTodayVisits">0</div><div class="stat-card-lbl">আজকের ভিজিটর</div></div>
+                <div class="stat-card"><div class="stat-card-num green" id="statTodayClicks">0</div><div class="stat-card-lbl">আজকের বুকিং ক্লিক</div></div>
+                <div class="stat-card"><div class="stat-card-num" id="statTotalVisits">0</div><div class="stat-card-lbl">মোট ভিজিটর</div></div>
+                <div class="stat-card"><div class="stat-card-num green" id="statTotalClicks">0</div><div class="stat-card-lbl">মোট বুকিং ক্লিক</div></div>
+              </div>
+            </div>
           </div>
 
-          <!-- Add Single Profile -->
-          <div class="admin-card-section">
-            <div class="admin-sec-title"><span>➕ নতুন প্রোফাইল যোগ করুন</span></div>
-            <div class="grid-2 form-group">
-              <div>
-                <label class="form-label">নাম</label>
-                <input type="text" id="newName" class="form-input" placeholder="যেমন: Riya" />
+          <!-- TAB 2: LIVE SLOTS, PROFILES & ROOM GALLERY -->
+          <div id="tabProfiles" class="admin-tab-pane">
+            <!-- Admin 1-Tap Live Slot Manager -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title">
+                <span>🕒 আজকের ফাঁকা স্লট কন্ট্রোল</span>
+                <span style="font-size:11px; color:#d8b4fe;">১ ট্যাপে বদলান</span>
               </div>
-              <div>
-                <label class="form-label">কোড</label>
-                <input type="text" id="newCode" class="form-input" placeholder="যেমন: 101" />
-              </div>
+              <div id="adminSlotsList"></div>
+              <button type="button" id="saveSlotsBtn" class="btn-primary" style="margin-top:8px;">স্লট আপডেট সেভ করুন</button>
             </div>
-            <div class="grid-3 form-group">
-              <div>
-                <label class="form-label">বয়স (Age)</label>
-                <input type="text" id="newAge" class="form-input" value="23" />
-              </div>
-              <div>
-                <label class="form-label">উচ্চতা (Height)</label>
-                <input type="text" id="newHeight" class="form-input" value="5.4" />
-              </div>
-              <div>
-                <label class="form-label">ত্বক (Skin)</label>
-                <input type="text" id="newSkin" class="form-input" value="Fair" />
-              </div>
+
+            <!-- Bulk Upload -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title"><span>📸 একসাথে ২৫+ ছবি আপলোড</span><span style="font-size:11px; color:#a799ba;">অটো কোডসহ</span></div>
+              <input type="file" id="bulkFileInput" accept="image/*" multiple style="display:none;" />
+              <button type="button" id="bulkUploadBtn" class="btn-green"><span>+ গ্যালারি থেকে একসাথে ছবি সিলেক্ট করুন</span></button>
+              <div class="progress-bar-wrap" id="bulkProgress">আপলোড হচ্ছে...</div>
             </div>
-            <div class="form-group">
-              <label class="form-label">ছবি সিলেক্ট করুন</label>
-              <input type="file" id="newPhotoInput" accept="image/*" class="form-input" style="padding:7px;" />
+
+            <!-- Add Single Profile -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title"><span>➕ নতুন প্রোফাইল যোগ করুন</span></div>
+              <div class="grid-2 form-group">
+                <div><label class="form-label">নাম</label><input type="text" id="newName" class="form-input" placeholder="যেমন: Riya" /></div>
+                <div><label class="form-label">কোড</label><input type="text" id="newCode" class="form-input" placeholder="যেমন: 101" /></div>
+              </div>
+              <div class="grid-3 form-group">
+                <div><label class="form-label">বয়স</label><input type="text" id="newAge" class="form-input" value="23" /></div>
+                <div><label class="form-label">উচ্চতা</label><input type="text" id="newHeight" class="form-input" value="5.4" /></div>
+                <div><label class="form-label">ত্বক</label><input type="text" id="newSkin" class="form-input" value="Fair" /></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">ছবি সিলেক্ট করুন</label>
+                <input type="file" id="newPhotoInput" accept="image/*" class="form-input" style="padding:7px;" />
+              </div>
+              <button type="button" id="addSingleBtn" class="btn-primary">সেভ ও পাবলিশ করুন</button>
             </div>
-            <button type="button" id="addSingleBtn" class="btn-primary">সেভ ও পাবলিশ করুন</button>
+
+            <!-- Existing Profiles -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title"><span>📋 আজকের প্রোফাইল তালিকা</span><span id="adminProfileCount" style="font-size:12px; color:#d8b4fe;">0 টি</span></div>
+              <div class="bulk-status-row">
+                <button type="button" id="allAvailBtn" class="btn-sm btn-status-avail">🟢 সব AVAILABLE</button>
+                <button type="button" id="allBusyBtn" class="btn-sm btn-status-busy">🟠 সব BUSY</button>
+              </div>
+              <input type="file" id="replacePhotoInput" accept="image/*" style="display:none;" />
+              <div id="adminProfilesList"></div>
+            </div>
+
+            <!-- Room Slider Manager -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title"><span>🛋️ স্পা রুম ও পরিবেশ স্লাইডার</span><span id="adminRoomCount" style="font-size:12px; color:#d8b4fe;">0 / 6</span></div>
+              <div class="form-group"><label class="form-label">ছবির ক্যাপশন</label><input type="text" id="roomCaptionInput" class="form-input" placeholder="যেমন: প্রাইভেট এসি ভিআইপি রুম" /></div>
+              <div class="form-group"><label class="form-label">রুমের ছবি</label><input type="file" id="roomPhotoInput" accept="image/*" class="form-input" style="padding:7px;" /></div>
+              <button type="button" id="addRoomPhotoBtn" class="btn-primary" style="margin-bottom:12px;">+ স্লাইডারে ছবি যোগ করুন</button>
+              <div id="adminRoomList"></div>
+            </div>
           </div>
 
-          <!-- Manage Existing Profiles -->
-          <div class="admin-card-section">
-            <div class="admin-sec-title">
-              <span>📋 আজকের প্রোফাইল তালিকা</span>
-              <span id="adminProfileCount" style="font-size:12px; color:#d8b4fe;">0 টি</span>
+          <!-- TAB 3: FEATURE TOGGLES, PACKAGES, REVIEWS & SETTINGS -->
+          <div id="tabSettings" class="admin-tab-pane">
+            <!-- Feature ON/OFF Controls -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title"><span>🎛️ ৪টি ইউনিক ফিচার কন্ট্রোল (ON / OFF)</span></div>
+              <label class="toggle-row"><span>🕒 আজকের ফাঁকা স্লট বোর্ড</span><input type="checkbox" id="togSlots" checked /></label>
+              <label class="toggle-row"><span>🎯 ৩-ট্যাপ সেরা প্যাকেজ ফাইন্ডার</span><input type="checkbox" id="togMatcher" checked /></label>
+              <label class="toggle-row"><span>❤️ প্রোফাইল শর্টলিস্ট (পছন্দের তালিকা)</span><input type="checkbox" id="togShortlist" checked /></label>
+              <label class="toggle-row"><span>📞 প্রাইভেট কলব্যাক রিকোয়েস্ট ফর্ম</span><input type="checkbox" id="togCallback" checked /></label>
+              <button type="button" id="saveFeaturesBtn" class="btn-green" style="margin-top:8px;">✅ ফিচার সেটিংস সেভ করুন</button>
             </div>
-            <div class="bulk-status-row">
-              <button type="button" id="allAvailBtn" class="btn-sm btn-status-avail">🟢 সব AVAILABLE</button>
-              <button type="button" id="allBusyBtn" class="btn-sm btn-status-busy">🟠 সব BUSY</button>
-            </div>
-            <input type="file" id="replacePhotoInput" accept="image/*" style="display:none;" />
-            <div id="adminProfilesList"></div>
-          </div>
 
-          <!-- Spa Room & Environment Slider Manager -->
-          <div class="admin-card-section">
-            <div class="admin-sec-title">
-              <span>🛋️ স্পা রুম ও পরিবেশ স্লাইডার</span>
-              <span id="adminRoomCount" style="font-size:12px; color:#d8b4fe;">0 / 6</span>
+            <!-- 10 Packages Customizer -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title"><span>💎 ১০টি প্যাকেজ কাস্টমাইজ</span><span style="font-size:11px; color:#d8b4fe;">নাম • সময় • দাম</span></div>
+              <div id="adminPackageInputs"></div>
+              <button type="button" id="savePackagesBtn" class="btn-primary">সব প্যাকেজ সেভ করুন</button>
             </div>
-            <p style="font-size:12px; color:#b7a6cf; margin-bottom:10px;">
-              রুম, রিসেপশন বা ওয়েলনেস পরিবেশের সর্বোচ্চ ৬টি ছবি যোগ করুন। ছবি যোগ করলেই মূল ওয়েবসাইটে স্লাইডার দেখাবে।
-            </p>
-            <div class="form-group">
-              <label class="form-label">ছবির ক্যাপশন (ঐচ্ছিক)</label>
-              <input type="text" id="roomCaptionInput" class="form-input" placeholder="যেমন: প্রাইভেট এসি ভিআইপি রুম" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">রুমের ছবি সিলেক্ট করুন</label>
-              <input type="file" id="roomPhotoInput" accept="image/*" class="form-input" style="padding:7px;" />
-            </div>
-            <button type="button" id="addRoomPhotoBtn" class="btn-primary" style="margin-bottom:12px;">+ স্লাইডারে ছবি যোগ করুন</button>
-            <div id="adminRoomList"></div>
-          </div>
 
-          <!-- 10 Packages Customizer -->
-          <div class="admin-card-section">
-            <div class="admin-sec-title">
-              <span>💎 ১০টি প্যাকেজ কাস্টমাইজ</span>
-              <span style="font-size:11px; color:#d8b4fe;">নাম • সময় • দাম</span>
+            <!-- Reviews Customizer -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title"><span>⭐ ক্লায়েন্ট রিভিউ এডিট (৩টি)</span></div>
+              <div id="adminReviewInputs"></div>
+              <button type="button" id="saveReviewsBtn" class="btn-primary">রিভিউ সেভ করুন</button>
             </div>
-            <p style="font-size:12px; color:#b7a6cf; margin-bottom:10px;">
-              ১০টি প্যাকেজের তথ্য নিজের মতো লিখে সেভ করুন। যে বক্স ফাঁকা রাখবেন, সেটি মূল পেজে লুকানো থাকবে।
-            </p>
-            <div id="adminPackageInputs"></div>
-            <button type="button" id="savePackagesBtn" class="btn-primary">সব প্যাকেজ সেভ করুন</button>
-          </div>
 
-          <!-- Reviews Customizer -->
-          <div class="admin-card-section">
-            <div class="admin-sec-title">
-              <span>⭐ ক্লায়েন্ট রিভিউ এডিট (৩টি)</span>
-              <span style="font-size:11px; color:#d8b4fe;">ফাঁকা রাখলে হাইড</span>
-            </div>
-            <div id="adminReviewInputs"></div>
-            <button type="button" id="saveReviewsBtn" class="btn-primary">রিভিউ সেভ করুন</button>
-          </div>
-
-          <!-- Site Settings -->
-          <div class="admin-card-section">
-            <div class="admin-sec-title"><span>⚙️ সাইট সেটিংস (নোটিশ, সময়সূচি ও লিংক)</span></div>
-            <div class="form-group">
-              <label class="form-label">স্পা-এর নাম</label>
-              <input type="text" id="setSpaName" class="form-input" value="রিয়েল সার্ভিস গুলশান স্পা" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">টপ নোটিশ বার (ফাঁকা রাখলে লুকানো থাকবে)</label>
-              <input type="text" id="setTopNotice" class="form-input" value="✨ গুলশান-২ প্রাইভেট স্পা এখন খোলা • আজকের বুকিংয়ে ১০% ডিসকাউন্ট চলছে" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">খোলার ও বন্ধের সময়সূচি লেখা</label>
-              <input type="text" id="setOpenHours" class="form-input" value="প্রতিদিন সকাল ১১টা – রাত ১১টা" />
-            </div>
-            <div class="grid-2 form-group">
-              <div>
-                <label class="form-label">অটো খোলার ঘণ্টা (0–23)</label>
-                <input type="number" id="setOpenHourNum" min="0" max="23" class="form-input" value="11" />
+            <!-- General Site Settings -->
+            <div class="admin-card-section">
+              <div class="admin-sec-title"><span>⚙️ সাধারণ সাইট সেটিংস</span></div>
+              <div class="form-group"><label class="form-label">স্পা-এর নাম</label><input type="text" id="setSpaName" class="form-input" value="রিয়েল সার্ভিস গুলশান স্পা" /></div>
+              <div class="form-group"><label class="form-label">টপ নোটিশ বার (ফাঁকা রাখলে হাইড)</label><input type="text" id="setTopNotice" class="form-input" /></div>
+              <div class="form-group"><label class="form-label">খোলার ও বন্ধের সময়সূচি লেখা</label><input type="text" id="setOpenHours" class="form-input" /></div>
+              <div class="grid-2 form-group">
+                <div><label class="form-label">খোলার ঘণ্টা (0–23)</label><input type="number" id="setOpenHourNum" min="0" max="23" class="form-input" value="11" /></div>
+                <div><label class="form-label">বন্ধের ঘণ্টা (1–24)</label><input type="number" id="setCloseHourNum" min="1" max="24" class="form-input" value="23" /></div>
               </div>
-              <div>
-                <label class="form-label">অটো বন্ধের ঘণ্টা (1–24)</label>
-                <input type="number" id="setCloseHourNum" min="1" max="24" class="form-input" value="23" />
-              </div>
+              <div class="form-group"><label class="form-label">প্যাকেজ অফার ব্যাজ</label><input type="text" id="setOfferText" class="form-input" /></div>
+              <div class="form-group"><label class="form-label">টেলিগ্রাম চ্যানেল লিংক</label><input type="text" id="setTgUrl" class="form-input" /></div>
+              <div class="form-group"><label class="form-label">হোয়াটসঅ্যাপ নম্বর</label><input type="text" id="setWaNum" class="form-input" /></div>
+              <div class="form-group"><label class="form-label">Meta Pixel ID (ঐচ্ছিক)</label><input type="text" id="setPixelId" class="form-input" /></div>
+              <button type="button" id="saveSettingsBtn" class="btn-primary">সেটিংস আপডেট করুন</button>
             </div>
-            <div class="form-group">
-              <label class="form-label">প্যাকেজ অফার ব্যাজ লেখা (ফাঁকা রাখলে লুকানো থাকবে)</label>
-              <input type="text" id="setOfferText" class="form-input" value="আজকের বুকিংয়ে ১০% ডিসকাউন্ট" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">টেলিগ্রাম চ্যানেল লিংক</label>
-              <input type="text" id="setTgUrl" class="form-input" value="https://t.me/dailyservicereview" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">হোয়াটসঅ্যাপ নম্বর (৮৮ সহ বা ছাড়া)</label>
-              <input type="text" id="setWaNum" class="form-input" value="01882168654" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Meta Pixel ID (ঐচ্ছিক)</label>
-              <input type="text" id="setPixelId" class="form-input" placeholder="যেমন: 123456789012345" />
-            </div>
-            <button type="button" id="saveSettingsBtn" class="btn-primary">সেটিংস আপডেট করুন</button>
           </div>
         </div>
       </div>
@@ -1652,7 +1408,7 @@
   </div>
 
   <!-- Floating WhatsApp Button -->
-  <a aria-label="WhatsApp Booking" class="wa-float wa-track-link" id="waFloatBtn" href="https://wa.me/8801882168654?text=Hello%2C%20I%20want%20to%20book%20a%20spa%20service%20at%20Real%20Service%20Gulshan%20Spa." rel="noopener" target="_blank">
+  <a aria-label="WhatsApp Booking" class="wa-float wa-track-link" id="waFloatBtn" href="https://wa.me/8801882168654" rel="noopener" target="_blank">
     <svg fill="currentColor" height="32" viewBox="0 0 24 24" width="32">
       <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.484-5.266-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.312.625-.391.828-.391.203 0 .422.016.609.016.203 0 .469-.078.734.562.266.656.922 2.25 1 2.406.078.156.125.344.031.547-.094.203-.156.344-.312.516-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.312.828 1.375 1.781 2.219 1.234 1.094 2.266 1.438 2.578 1.594.312.156.5.125.688-.078.188-.203.797-.922 1.016-1.234.219-.312.422-.266.719-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.812-.172 1.516z"/>
     </svg>
@@ -1675,105 +1431,74 @@
     const auth = firebase.auth();
     const db = firebase.firestore();
 
-    // Language Dictionary (BN / EN)
+    // Language Dictionary
     const i18n = {
       bn: {
-        langBtn: 'EN',
-        pwaBtn: '📲 অ্যাপ',
-        openNow: 'এখন খোলা আছে',
-        closedNow: 'এখন বন্ধ (আগাম বুকিং চালু)',
-        navHome: '🏠 আজকের কালেকশন',
-        navPkg: '💎 প্যাকেজ ও মূল্য তালিকা',
-        navBook: '⚡ ফাস্ট বুকিং ফর্ম',
-        navRoom: '🛋️ স্পা রুম ও পরিবেশ',
-        navFaq: '❓ সচরাচর জিজ্ঞাসা (FAQ)',
-        navTg: '✈️ টেলিগ্রাম চ্যানেল জয়েন করুন',
-        trust1: 'নিরাপদ ও প্রাইভেট এসি রুম',
-        trust2: 'গুলশান-২ প্রাইম লোকেশন',
-        trust3: 'অভিজ্ঞ ও যত্নশীল থেরাপিস্ট',
-        trust4: '৩০ সেকেন্ডে দ্রুত বুকিং',
+        langBtn: 'EN', pwaBtn: '📲 অ্যাপ',
+        openNow: 'এখন খোলা আছে', closedNow: 'এখন বন্ধ (আগাম বুকিং চালু)',
+        navHome: '🏠 আজকের কালেকশন', navSlot: '🕒 আজকের ফাঁকা স্লট', navPkg: '💎 প্যাকেজ ও মূল্য তালিকা',
+        navMatcher: '🎯 সেরা প্যাকেজ ফাইন্ডার', navBook: '⚡ ফাস্ট বুকিং ফর্ম', navCb: '📞 কলব্যাক রিকোয়েস্ট',
+        navRoom: '🛋️ স্পা রুম ও পরিবেশ', navFaq: '❓ সচরাচর জিজ্ঞাসা (FAQ)', navTg: '✈️ টেলিগ্রাম চ্যানেল জয়েন করুন',
+        trust1: 'নিরাপদ ও প্রাইভেট এসি রুম', trust2: 'গুলশান-২ প্রাইম লোকেশন', trust3: 'অভিজ্ঞ ও যত্নশীল থেরাপিস্ট', trust4: 'কোনো অ্যাডভান্স চার্জ নেই',
+        slotsHeading: '🕒 আজকের ফাঁকা স্লট (লাইভ)', slotsSub: 'ট্যাপ করে স্লট বুক করুন',
+        slotAvail: '🟢 স্লট ফাঁকা', slotLimited: '🟡 মাত্র ১টি বাকি', slotFull: '🔴 ফুল হয়ে গেছে',
+        matcherHeading: '🎯 ৩-ট্যাপে আপনার জন্য সেরা প্যাকেজ', matcherBadge: 'স্মার্ট সাজেশন',
+        mq1: '১. আজ আপনার কেমন রিল্যাক্সেশন দরকার?', mq2: '২. কতক্ষণ সময় দিতে পারবেন?', mq3: '৩. পছন্দের বাজেট রেঞ্জ?',
         tgTitle: 'আরো এক্সক্লুসিভ কালেকশন দেখতে আমাদের <span>টেলিগ্রামে</span> জয়েন করুন',
         tgDesc: 'আমাদের লেটেস্ট এবং প্রিমিয়াম কালেকশনগুলোর আপডেট সবার আগে পেতে আজই অফিশিয়াল টেলিগ্রাম চ্যানেলে যুক্ত হোন।',
-        tgBtn: 'Join Telegram Channel',
-        roomTitle: '🛋️ আমাদের রুম ও নিরিবিলি পরিবেশ',
-        pkgTitle: '💎 প্যাকেজ ও মূল্য তালিকা',
-        qbTitle: '⚡ ৩০ সেকেন্ডে ফাস্ট বুকিং',
-        qbBadge: 'সরাসরি WhatsApp',
+        roomTitle: '🛋️ আমাদের রুম ও নিরিবিলি পরিবেশ', pkgTitle: '💎 প্যাকেজ ও মূল্য তালিকা',
+        qbTitle: '⚡ ৩০ সেকেন্ডে ফাস্ট বুকিং', qbBadge: 'সরাসরি WhatsApp',
         qbSub: 'পছন্দের প্যাকেজ, প্রোফাইল কোড ও আসার সময় সিলেক্ট করুন—বাটনে চাপলেই সম্পূর্ণ বুকিং মেসেজ রেডি হয়ে যাবে।',
-        qbPkgLbl: 'প্যাকেজ বেছে নিন',
-        qbProfLbl: 'প্রোফাইল / কোড',
-        qbTimeLbl: 'আসার সম্ভাব্য সময়',
-        qbSubmit: '💬 WhatsApp-এ বুকিং কনফার্ম করুন',
+        qbPkgLbl: 'প্যাকেজ বেছে নিন', qbProfLbl: 'প্রোফাইল / কোড', qbTimeLbl: 'আসার সম্ভাব্য সময়', qbSubmit: '💬 WhatsApp-এ বুকিং কনফার্ম করুন',
         qbAnyProf: 'যেকোনো Available প্রোফাইল',
         qbTimes: ['এখনই (৩০ মিনিটের মধ্যে)', '১ ঘণ্টার মধ্যে', 'দুপুর ১২টা – ৩টা', 'বিকাল ৩টা – ৬টা', 'সন্ধ্যা ৬টা – ৯টা', 'রাত ৯টা – ১১টা'],
-        collHeading: 'Book Today Collection',
-        searchPh: 'কোড বা নাম লিখুন (যেমন: 101 বা Riya)...',
-        filterAll: 'সব কালেকশন',
-        filterAvail: '🟢 শুধু Available',
-        bookNow: 'Book Now',
-        lbWa: 'WhatsApp-এ বুক করুন',
-        lbShare: '🔗 শেয়ার',
-        revHeading: 'ক্লায়েন্টদের অভিজ্ঞতা',
-        faqHeading: 'সচরাচর জিজ্ঞাসা (FAQ)',
-        faqBadge: 'তথ্য ও নিয়ম',
+        searchPh: 'কোড বা নাম লিখুন (যেমন: 101 বা Riya)...', filterAll: 'সব কালেকশন', filterAvail: '🟢 শুধু Available',
+        cbHeading: '📞 প্রাইভেট কলব্যাক রিকোয়েস্ট', cbBadge: 'নম্বর সম্পূর্ণ গোপন',
+        cbSub: 'নিজে কল বা মেসেজ দিতে সংকোচ লাগলে আপনার নম্বর ও সুবিধামতো সময় দিন—আমাদের প্রতিনিধি গোপনে আপনাকে কল করে বুকিং কনফার্ম করবেন।',
+        cbPhoneLbl: 'আপনার ফোন নম্বর *', cbNameLbl: 'আপনার নাম (ঐচ্ছিক)', cbTimeLbl: 'কখন কল করব?', cbBtn: '📞 কলব্যাক রিকোয়েস্ট পাঠান',
+        revHeading: 'ক্লায়েন্টদের অভিজ্ঞতা', faqHeading: 'সচরাচর জিজ্ঞাসা (FAQ)', faqBadge: 'তথ্য ও নিয়ম',
         faqs: [
           ['হোম সার্ভিস বা হোটেল সার্ভিস কি পাওয়া যায়?', 'না, নিরাপত্তা ও নিরিবিলি পরিবেশের স্বার্থে আমাদের সব সার্ভিস শুধুমাত্র গুলশান-২ এর নিজস্ব ও প্রাইভেট স্পা অফিসে দেওয়া হয়।'],
-          ['আসার আগে কীভাবে বুকিং কনফার্ম করব?', 'ওপরের ফাস্ট বুকিং ফর্ম অথবা পছন্দের প্রোফাইলের Book Now বাটনে চাপলেই সরাসরি WhatsApp ওপেন হবে। সেখানে আপনার আসার সময় জানালেই স্লট রেডি রাখা হবে।'],
-          ['পরিবেশ ও প্রাইভেসি কেমন?', 'আমাদের প্রতিটি রুম পরিচ্ছন্ন, সম্পূর্ণ প্রাইভেট এবং এসি যুক্ত। ক্লায়েন্টের ব্যক্তিগত গোপনীয়তা ও স্বাচ্ছন্দ্যকে সর্বোচ্চ গুরুত্ব দেওয়া হয়।'],
-          ['পেমেন্ট করার নিয়ম কী?', 'আপনি সরাসরি গুলশান-২ অফিসে এসে সেশন নেওয়ার সময় ক্যাশ বা মোবাইল ব্যাংকিংয়ের মাধ্যমে পেমেন্ট করতে পারবেন।']
+          ['আসার আগে কীভাবে বুকিং কনফার্ম করব?', 'ওপরের ফাস্ট বুকিং ফর্ম, ফাঁকা স্লট বোর্ড অথবা পছন্দের প্রোফাইলের Book Now বাটনে চাপলেই সরাসরি WhatsApp ওপেন হবে।'],
+          ['পরিবেশ ও প্রাইভেসি কেমন?', 'আমাদের প্রতিটি রুম পরিচ্ছন্ন, সম্পূর্ণ প্রাইভেট এবং এসি যুক্ত। ক্লায়েন্টের ব্যক্তিগত গোপনীয়তাকে সর্বোচ্চ গুরুত্ব দেওয়া হয়।'],
+          ['পেমেন্ট করার নিয়ম কী?', 'কোনো অ্যাডভান্স লাগে না—সরাসরি গুলশান-২ অফিসে এসে সেশন নেওয়ার সময় ক্যাশ বা মোবাইল ব্যাংকিংয়ে পেমেন্ট করতে পারবেন।']
         ]
       },
       en: {
-        langBtn: 'বাংলা',
-        pwaBtn: '📲 App',
-        openNow: 'Open Now',
-        closedNow: 'Closed Now (Pre-Booking Open)',
-        navHome: '🏠 Today Collection',
-        navPkg: '💎 Packages & Rates',
-        navBook: '⚡ Quick Booking Form',
-        navRoom: '🛋️ Spa Rooms & Ambiance',
-        navFaq: '❓ Frequently Asked (FAQ)',
-        navTg: '✈️ Join Telegram Channel',
-        trust1: 'Safe & Private AC Rooms',
-        trust2: 'Gulshan-2 Prime Location',
-        trust3: 'Experienced Therapists',
-        trust4: '30-Sec Quick Booking',
-        tgTitle: 'Join our <span>Telegram</span> for more exclusive updates',
+        langBtn: 'বাংলা', pwaBtn: '📲 App',
+        openNow: 'Open Now', closedNow: 'Closed Now (Pre-Booking Open)',
+        navHome: '🏠 Today Collection', navSlot: '🕒 Live Open Slots', navPkg: '💎 Packages & Rates',
+        navMatcher: '🎯 Smart Package Finder', navBook: '⚡ Quick Booking Form', navCb: '📞 Callback Request',
+        navRoom: '🛋️ Spa Rooms & Ambiance', navFaq: '❓ Frequently Asked (FAQ)', navTg: '✈️ Join Telegram Channel',
+        trust1: 'Safe & Private AC Rooms', trust2: 'Gulshan-2 Prime Location', trust3: 'Experienced Therapists', trust4: 'No Advance Payment',
+        slotsHeading: '🕒 Today’s Live Slots', slotsSub: 'Tap a slot to book',
+        slotAvail: '🟢 Available', slotLimited: '🟡 Only 1 Left', slotFull: '🔴 Booked Full',
+        matcherHeading: '🎯 3-Tap Best Package Finder', matcherBadge: 'Smart Match',
+        mq1: '1. What kind of relaxation do you need?', mq2: '2. How much time do you have?', mq3: '3. Preferred budget range?',
+        tgTitle: 'Join our <span>Telegram</span> for exclusive updates',
         tgDesc: 'Get daily updates on our latest VIP collection and special offers directly on our official Telegram channel.',
-        tgBtn: 'Join Telegram Channel',
-        roomTitle: '🛋️ Our Private Rooms & Ambiance',
-        pkgTitle: '💎 Packages & Rate List',
-        qbTitle: '⚡ 30-Second Quick Booking',
-        qbBadge: 'Direct WhatsApp',
-        qbSub: 'Select your preferred package, profile code, and arrival time to send a ready-made booking message on WhatsApp.',
-        qbPkgLbl: 'Choose Package',
-        qbProfLbl: 'Profile / Code',
-        qbTimeLbl: 'Preferred Arrival Time',
-        qbSubmit: '💬 Confirm Booking on WhatsApp',
+        roomTitle: '🛋️ Private Rooms & Ambiance', pkgTitle: '💎 Packages & Rate List',
+        qbTitle: '⚡ 30-Second Quick Booking', qbBadge: 'Direct WhatsApp',
+        qbSub: 'Pick your package, profile code, and arrival time to send a ready-made WhatsApp booking message.',
+        qbPkgLbl: 'Choose Package', qbProfLbl: 'Profile / Code', qbTimeLbl: 'Arrival Time', qbSubmit: '💬 Confirm Booking on WhatsApp',
         qbAnyProf: 'Any Available Profile',
-        qbTimes: ['Right Now (Within 30 mins)', 'Within 1 Hour', '12:00 PM – 3:00 PM', '3:00 PM – 6:00 PM', '6:00 PM – 9:00 PM', '9:00 PM – 11:00 PM'],
-        collHeading: 'Book Today Collection',
-        searchPh: 'Search by code or name (e.g. 101 or Riya)...',
-        filterAll: 'All Profiles',
-        filterAvail: '🟢 Available Only',
-        bookNow: 'Book Now',
-        lbWa: 'Book on WhatsApp',
-        lbShare: '🔗 Share',
-        revHeading: 'Client Reviews',
-        faqHeading: 'Frequently Asked Questions',
-        faqBadge: 'Info & Policy',
+        qbTimes: ['Right Now (30 mins)', 'Within 1 Hour', '12:00 PM – 3:00 PM', '3:00 PM – 6:00 PM', '6:00 PM – 9:00 PM', '9:00 PM – 11:00 PM'],
+        searchPh: 'Search code or name (e.g. 101)...', filterAll: 'All Profiles', filterAvail: '🟢 Available Only',
+        cbHeading: '📞 Private Callback Request', cbBadge: '100% Confidential',
+        cbSub: 'Leave your phone number and preferred time — our team will privately call you to confirm your slot.',
+        cbPhoneLbl: 'Your Phone Number *', cbNameLbl: 'Your Name (Optional)', cbTimeLbl: 'Best time to call?', cbBtn: '📞 Request Callback',
+        revHeading: 'Client Reviews', faqHeading: 'Frequently Asked Questions', faqBadge: 'Info & Policy',
         faqs: [
-          ['Do you offer home or hotel service?', 'No. For safety and comfort, all services are exclusively provided at our private wellness office in Gulshan-2.'],
-          ['How do I confirm my booking before arriving?', 'Use the Quick Booking Form above or tap Book Now on any profile to open WhatsApp directly and confirm your arrival slot.'],
-          ['How is the hygiene and privacy?', 'Every room is clean, fully private, and air-conditioned. Client privacy and comfort are our top priorities.'],
-          ['What are the payment options?', 'You can pay directly at our Gulshan-2 office via cash or mobile banking upon arrival.']
+          ['Do you offer home or hotel service?', 'No. For safety and comfort, all services are exclusively provided at our private Gulshan-2 office.'],
+          ['How do I confirm my booking?', 'Tap any open slot, use the Quick Booking Form, or tap Book Now on any profile to open WhatsApp directly.'],
+          ['How is the hygiene and privacy?', 'Every room is clean, private, and air-conditioned. Client privacy is our top priority.'],
+          ['What are the payment options?', 'No advance needed. Pay directly at our Gulshan-2 office via cash or mobile banking.']
         ]
       }
     };
 
     let currentLang = localStorage.getItem('spa_lang') === 'en' ? 'en' : 'bn';
 
-    // Default Site Config
     let siteSettings = {
       spaName: "রিয়েল সার্ভিস গুলশান স্পা",
       topNotice: "✨ গুলশান-২ প্রাইভেট স্পা এখন খোলা • আজকের বুকিংয়ে ১০% ডিসকাউন্ট চলছে",
@@ -1783,8 +1508,21 @@
       offerText: "আজকের বুকিংয়ে ১০% ডিসকাউন্ট",
       tgUrl: "https://t.me/dailyservicereview",
       waNum: "8801882168654",
-      metaPixelId: ""
+      metaPixelId: "",
+      showSlots: true,
+      showMatcher: true,
+      showShortlist: true,
+      showCallback: true
     };
+
+    const defaultSlots = [
+      { label: "দুপুর ১২টা – ২টা", status: "AVAILABLE" },
+      { label: "দুপুর ২টা – ৪টা", status: "AVAILABLE" },
+      { label: "বিকাল ৪টা – ৬টা", status: "LIMITED" },
+      { label: "সন্ধ্যা ৬টা – ৮টা", status: "LIMITED" },
+      { label: "রাত ৮টা – ১০টা", status: "AVAILABLE" },
+      { label: "রাত ১০টা – ১১টা", status: "FULL" }
+    ];
 
     const defaultReviews = [
       { author: "তানভীর আহমেদ, বনানী", text: "গুলশান-২ এর ভেতরে এত পরিচ্ছন্ন ও নিরিবিলি পরিবেশ সত্যিই ভালো লেগেছে। টাইমমতো সেশন শুরু হয়েছে এবং ব্যবহার খুব ভদ্র ছিল।" },
@@ -1793,12 +1531,12 @@
     ];
 
     const defaultPackages = [
-      { name: "প্যাকেজ ০১: ১ ঘন্টা ম্যাসাজ + ২ শট", duration: "১ ঘণ্টা", price: "৬,০০০ টাকা" },
+      { name: "প্যাকেজ ০১: সিগনেচার কমপ্লিট সেশন", duration: "১ ঘণ্টা", price: "৬,০০০ টাকা" },
       { name: "প্যাকেজ ০২: অ্যারোমা অয়েল ম্যাসাজ", duration: "১ ঘণ্টা", price: "৪,৫০০ টাকা" },
       { name: "প্যাকেজ ০৩: হট স্টোন থেরাপি", duration: "১ ঘণ্টা", price: "৫,০০০ টাকা" },
       { name: "প্যাকেজ ০৪: ডিপ টিস্যু রিল্যাক্স", duration: "১ ঘণ্টা", price: "৫,৫০০ টাকা" },
       { name: "প্যাকেজ ০৫: VIP স্পেশাল সেশন", duration: "৯০ মিনিট", price: "৭,৫০০ টাকা" },
-      { name: "প্যাকেজ ০৬: নরমাল সেশন + ১ শট", duration: "৪৫ মিনিট", price: "৪,০০০ টাকা" },
+      { name: "প্যাকেজ ০৬: ক্লাসিক রিল্যাক্সেশন সেশন", duration: "৪৫ মিনিট", price: "৪,০০০ টাকা" },
       { name: "প্যাকেজ ০৭: হেড ও শোল্ডার রিলিফ", duration: "৪০ মিনিট", price: "২,৫০০ টাকা" },
       { name: "প্যাকেজ ০৮: ফোর-হ্যান্ড প্রিমিয়াম", duration: "১ ঘণ্টা", price: "৮,৫০০ টাকা" },
       { name: "প্যাকেজ ০৯: প্রাইভেট স্যুট প্যাকেজ", duration: "৯০ মিনিট", price: "১০,০০০ টাকা" },
@@ -1807,69 +1545,355 @@
 
     let packagesCache = defaultPackages.map((item) => ({ ...item }));
     let reviewsCache = defaultReviews.map((item) => ({ ...item }));
+    let slotsCache = defaultSlots.map((item) => ({ ...item }));
     let roomsCache = [];
     let profilesCache = [];
+    let customersCache = [];
+    let callbacksCache = [];
+    let shortlistIds = [];
+    let matcherState = { need: null, time: null, budget: null };
     let currentFilter = 'ALL';
     let currentSearch = '';
+    let crmFilter = 'TODAY';
+    let crmSearch = '';
     let replacingProfileId = null;
     let loadedPixelId = '';
     let deferredInstallPrompt = null;
     let currentLightboxProfile = null;
     let autoOpenedDeepLink = false;
+    let crmUnsubscribe = null;
+    let cbUnsubscribe = null;
 
-    // Bangladesh Time (UTC+6) Helpers
+    // Helpers
     function getDhakaNow() {
       const now = new Date();
-      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-      return new Date(utc + 6 * 3600000);
+      return new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 6 * 3600000);
     }
-
     function getDhakaDateKey() {
       const d = getDhakaNow();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function normalizePhone(raw) {
+      let digits = String(raw || '').replace(/[০-৯]/g, (c) => '০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/\D/g, '');
+      if (digits.startsWith('880') && digits.length === 13) digits = digits.slice(2);
+      return digits;
+    }
+    function parsePriceToNumber(raw) {
+      const eng = String(raw || '').replace(/[০-৯]/g, (c) => '০১২৩৪৫৬৭৮৯'.indexOf(c));
+      const num = parseInt(eng.replace(/\D/g, ''), 10);
+      return isNaN(num) ? '' : num;
+    }
+    function formatBdt(n) { return '৳' + (Number(n) || 0).toLocaleString('en-IN'); }
+    function normalizeWa(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (digits.startsWith('01')) digits = '88' + digits;
+      return digits || '8801882168654';
+    }
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
     }
 
-    function updateLiveOpenStatus() {
-      const d = getDhakaNow();
-      const h = d.getHours();
-      const openH = Number(siteSettings.openHourNum);
-      const closeH = Number(siteSettings.closeHourNum);
-      const safeOpen = isNaN(openH) ? 11 : openH;
-      const safeClose = isNaN(closeH) ? 23 : closeH;
-      const isOpen = safeOpen < safeClose ? (h >= safeOpen && h < safeClose) : (h >= safeOpen || h < safeClose);
-      const badge = document.getElementById('liveOpenBadge');
-      const txt = document.getElementById('liveOpenText');
-      const t = i18n[currentLang];
-      if (isOpen) {
-        badge.classList.remove('closed');
-        txt.textContent = t.openNow;
-      } else {
-        badge.classList.add('closed');
-        txt.textContent = t.closedNow;
-      }
-    }
-
-    // Live Analytics (Visits & Booking Clicks)
     const todayKey = getDhakaDateKey();
+    const currentMonthKey = todayKey.slice(0, 7);
     const inc = firebase.firestore.FieldValue.increment(1);
 
+    function updateLiveOpenStatus() {
+      const h = getDhakaNow().getHours();
+      const sO = isNaN(Number(siteSettings.openHourNum)) ? 11 : Number(siteSettings.openHourNum);
+      const sC = isNaN(Number(siteSettings.closeHourNum)) ? 23 : Number(siteSettings.closeHourNum);
+      const isOpen = sO < sC ? (h >= sO && h < sC) : (h >= sO || h < sC);
+      const badge = document.getElementById('liveOpenBadge');
+      badge.classList.toggle('closed', !isOpen);
+      document.getElementById('liveOpenText').textContent = isOpen ? i18n[currentLang].openNow : i18n[currentLang].closedNow;
+    }
+
+    // ================= LIVE SLOT BOARD =================
+    function renderPublicSlots() {
+      const grid = document.getElementById('publicSlotsGrid');
+      const t = i18n[currentLang];
+      const waDigits = normalizeWa(siteSettings.waNum);
+      grid.innerHTML = '';
+      slotsCache.forEach((slot) => {
+        const st = slot.status || 'AVAILABLE';
+        const isFull = st === 'FULL';
+        const cls = st === 'AVAILABLE' ? 'avail' : (st === 'LIMITED' ? 'limited' : 'full');
+        const stLabel = st === 'AVAILABLE' ? t.slotAvail : (st === 'LIMITED' ? t.slotLimited : t.slotFull);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `slot-chip ${isFull ? 'is-full' : ''}`;
+        btn.innerHTML = `<span class="slot-time">${escapeHtml(slot.label)}</span><span class="slot-status ${cls}">${stLabel}</span>`;
+        if (!isFull) {
+          btn.addEventListener('click', () => {
+            recordWaClick();
+            const msg = `আসসালামু আলাইকুম, আমি আজ "${slot.label}" স্লটে ${siteSettings.spaName}-তে বুকিং করতে চাই।`;
+            window.open('https://wa.me/' + waDigits + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+          });
+        }
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderAdminSlots() {
+      const wrap = document.getElementById('adminSlotsList');
+      wrap.innerHTML = '';
+      slotsCache.forEach((slot, idx) => {
+        const st = slot.status || 'AVAILABLE';
+        const row = document.createElement('div');
+        row.className = 'admin-slot-row';
+        row.innerHTML = `
+          <input type="text" class="form-input slot-in-lbl" data-idx="${idx}" value="${escapeHtml(slot.label)}" style="padding:7px 9px; font-size:12px; flex:1;" />
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button type="button" class="btn-sm ${st === 'AVAILABLE' ? 'btn-status-avail' : 'btn-move-sm'} act-st" data-st="AVAILABLE">🟢</button>
+            <button type="button" class="btn-sm ${st === 'LIMITED' ? 'btn-status-limited' : 'btn-move-sm'} act-st" data-st="LIMITED">🟡</button>
+            <button type="button" class="btn-sm ${st === 'FULL' ? 'btn-status-busy' : 'btn-move-sm'} act-st" data-st="FULL">🔴</button>
+          </div>`;
+        row.querySelectorAll('.act-st').forEach((b) => {
+          b.addEventListener('click', () => {
+            slotsCache[idx].label = row.querySelector('.slot-in-lbl').value.trim() || slotsCache[idx].label;
+            slotsCache[idx].status = b.dataset.st;
+            renderAdminSlots();
+            renderPublicSlots();
+          });
+        });
+        wrap.appendChild(row);
+      });
+    }
+
+    document.getElementById('saveSlotsBtn').addEventListener('click', async () => {
+      const wrap = document.getElementById('adminSlotsList');
+      wrap.querySelectorAll('.slot-in-lbl').forEach((inp) => {
+        const i = Number(inp.dataset.idx);
+        if (slotsCache[i]) slotsCache[i].label = inp.value.trim() || slotsCache[i].label;
+      });
+      try {
+        await db.collection('settings').doc('general').set({ slots: slotsCache }, { merge: true });
+        renderPublicSlots();
+        showToast('✅ আজকের ফাঁকা স্লট আপডেট হয়েছে!');
+      } catch (err) { alert('সেভ হয়নি: ' + err.message); }
+    });
+
+    // ================= 3-TAP SMART PACKAGE MATCHER =================
+    function computeMatcherResult() {
+      const box = document.getElementById('matcherResultBox');
+      if (!matcherState.need && !matcherState.time && !matcherState.budget) {
+        box.style.display = 'none';
+        return;
+      }
+      const visible = packagesCache.filter((p) => p.name.trim());
+      if (!visible.length) return;
+
+      let bestPkg = visible[0];
+      let bestScore = -1;
+
+      visible.forEach((p) => {
+        let score = 0;
+        const txt = (p.name + ' ' + p.duration).toLowerCase();
+        const price = parsePriceToNumber(p.price) || 4000;
+
+        if (matcherState.need === 'stress' && (txt.includes('অ্যারোমা') || txt.includes('aroma') || txt.includes('স্টোন') || txt.includes('stone'))) score += 4;
+        if (matcherState.need === 'pain' && (txt.includes('ডিপ') || txt.includes('deep') || txt.includes('শোল্ডার') || txt.includes('হেড'))) score += 4;
+        if (matcherState.need === 'vip' && (txt.includes('vip') || txt.includes('সিগনেচার') || txt.includes('স্যুট') || txt.includes('কমপ্লিট') || price >= 6000)) score += 4;
+        if (matcherState.need === 'quick' && (txt.includes('৩০') || txt.includes('৪০') || txt.includes('৪৫') || txt.includes('এক্সপ্রেস'))) score += 4;
+
+        if (matcherState.time === 'short' && (txt.includes('৩০') || txt.includes('৪০') || txt.includes('৪৫'))) score += 3;
+        if (matcherState.time === 'hour' && (txt.includes('১ ঘণ্টা') || txt.includes('১ ঘন্টা') || txt.includes('60'))) score += 3;
+        if (matcherState.time === 'long' && (txt.includes('৯০') || txt.includes('90'))) score += 3;
+
+        if (matcherState.budget === 'low' && price <= 4500) score += 3;
+        if (matcherState.budget === 'mid' && price > 4500 && price <= 6500) score += 3;
+        if (matcherState.budget === 'high' && price > 6500) score += 3;
+
+        if (score > bestScore) { bestScore = score; bestPkg = p; }
+      });
+
+      const waDigits = normalizeWa(siteSettings.waNum);
+      const msg = `আসসালামু আলাইকুম, স্মার্ট ফাইন্ডার থেকে "${bestPkg.name}" (${bestPkg.price}) প্যাকেজটি পছন্দ হয়েছে। আজকের স্লট জানতে চাই।`;
+      const waUrl = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(msg);
+
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="font-size:11px; color:#86efac; font-weight:700; margin-bottom:4px;">✨ আপনার জন্য সবচেয়ে মানানসই প্যাকেজ:</div>
+        <div style="font-size:15px; font-weight:700; color:#ffffff;">${escapeHtml(bestPkg.name)}</div>
+        <div style="font-size:12px; color:#d8b4fe; margin-bottom:10px;">${escapeHtml(bestPkg.duration)} • <b>${escapeHtml(bestPkg.price)}</b></div>
+        <a href="${waUrl}" target="_blank" rel="noopener" class="btn-green wa-track-link" style="padding:9px; font-size:13px;">💬 এই প্যাকেজটি বুক করুন</a>
+      `;
+    }
+
+    function bindMatcherGroup(id, key) {
+      document.querySelectorAll(`#${id} .matcher-chip`).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll(`#${id} .matcher-chip`).forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          matcherState[key] = btn.dataset.val;
+          computeMatcherResult();
+        });
+      });
+    }
+    bindMatcherGroup('mOptsNeed', 'need');
+    bindMatcherGroup('mOptsTime', 'time');
+    bindMatcherGroup('mOptsBudget', 'budget');
+
+    // ================= PROFILE SHORTLIST (❤️) =================
+    function updateShortlistBar() {
+      const bar = document.getElementById('shortlistBar');
+      if (!siteSettings.showShortlist || !shortlistIds.length) {
+        bar.classList.remove('show');
+        return;
+      }
+      const picked = profilesCache.filter((p) => shortlistIds.includes(p.id));
+      if (!picked.length) { bar.classList.remove('show'); return; }
+      const codes = picked.map((p) => `${p.name} (${p.code})`).join(', ');
+      document.getElementById('shortlistInfoTxt').textContent = `❤️ শর্টলিস্ট (${picked.length}): ${codes}`;
+      bar.classList.add('show');
+    }
+
+    function toggleShortlist(profileId) {
+      const idx = shortlistIds.indexOf(profileId);
+      if (idx >= 0) {
+        shortlistIds.splice(idx, 1);
+      } else {
+        if (shortlistIds.length >= 4) { showToast('সর্বোচ্চ ৪টি প্রোফাইল শর্টলিস্ট করা যাবে'); return; }
+        shortlistIds.push(profileId);
+        showToast('❤️ পছন্দের তালিকায় যোগ হয়েছে');
+      }
+      updateShortlistBar();
+      renderPublicGrid();
+    }
+
+    document.getElementById('shortlistClearBtn').addEventListener('click', () => {
+      shortlistIds = [];
+      updateShortlistBar();
+      renderPublicGrid();
+    });
+
+    document.getElementById('shortlistBookBtn').addEventListener('click', () => {
+      const picked = profilesCache.filter((p) => shortlistIds.includes(p.id));
+      if (!picked.length) return;
+      const listStr = picked.map((p) => `${p.name} (Code: ${p.code})`).join(' অথবা ');
+      const waDigits = normalizeWa(siteSettings.waNum);
+      const msg = `আসসালামু আলাইকুম, আমি ${siteSettings.spaName}-তে এই পছন্দের তালিকার (${listStr}) মধ্যে যিনি ফ্রি আছেন তার স্লট বুক করতে চাই।`;
+      window.open('https://wa.me/' + waDigits + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+
+    // ================= PRIVATE CALLBACK REQUEST =================
+    document.getElementById('cbSubmitBtn').addEventListener('click', async () => {
+      const phone = normalizePhone(document.getElementById('cbPhone').value);
+      const name = document.getElementById('cbName').value.trim() || 'Guest';
+      const preferredTime = document.getElementById('cbTime').value;
+      if (!phone || phone.length < 8) {
+        alert('অনুগ্রহ করে সঠিক ফোন নম্বর দিন (যেমন: 017XXXXXXXX)।');
+        return;
+      }
+      const btn = document.getElementById('cbSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'পাঠানো হচ্ছে...';
+      try {
+        await db.collection('callbacks').add({
+          phone, name, preferredTime, status: 'NEW', dateKey: todayKey, createdAt: Date.now()
+        });
+        document.getElementById('cbPhone').value = '';
+        document.getElementById('cbName').value = '';
+        showToast('✅ কলব্যাক রিকোয়েস্ট পাঠানো হয়েছে! শীঘ্রই কল করা হবে।');
+      } catch (err) {
+        alert('রিকোয়েস্ট পাঠানো যায়নি। সরাসরি WhatsApp-এ মেসেজ দিন।');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = i18n[currentLang].cbBtn;
+      }
+    });
+
+    function renderAdminCallbacks() {
+      const wrap = document.getElementById('adminCbList');
+      const pending = callbacksCache.filter((c) => c.status !== 'DONE').length;
+      document.getElementById('adminCbCount').textContent = `${pending} টি নতুন`;
+      if (!callbacksCache.length) {
+        wrap.innerHTML = '<div style="font-size:12px; color:#a799ba; text-align:center; padding:8px;">এখনো কোনো কলব্যাক রিকোয়েস্ট আসেনি।</div>';
+        return;
+      }
+      wrap.innerHTML = '';
+      callbacksCache.slice(0, 20).forEach((cb) => {
+        const isDone = cb.status === 'DONE';
+        const p = normalizePhone(cb.phone);
+        const waDigits = normalizeWa(p);
+        const el = document.createElement('div');
+        el.className = 'crm-entry';
+        el.style.opacity = isDone ? '0.6' : '1';
+        el.innerHTML = `
+          <div class="crm-top">
+            <div class="crm-name">${escapeHtml(cb.name)} <span class="crm-badge ${isDone ? 'new' : 'repeat'}">${isDone ? '✅ Done' : '🔔 New'}</span></div>
+            <span style="font-size:11px; color:#a799ba;">${escapeHtml(cb.dateKey || '')}</span>
+          </div>
+          <div class="crm-meta">📞 <b>${escapeHtml(p)}</b> • 🕒 ${escapeHtml(cb.preferredTime || '')}</div>
+          <div class="admin-actions">
+            <a class="btn-sm btn-purple-sm" href="tel:${escapeHtml(p)}">📞 কল দিন</a>
+            <a class="btn-sm btn-status-avail" href="https://wa.me/${waDigits}" target="_blank" rel="noopener">💬 WhatsApp</a>
+            ${!isDone ? '<button type="button" class="btn-sm btn-edit-sm act-cb-done">✅ Done</button>' : ''}
+            <button type="button" class="btn-sm btn-red-sm act-cb-del">🗑️</button>
+          </div>`;
+        const doneBtn = el.querySelector('.act-cb-done');
+        if (doneBtn) {
+          doneBtn.addEventListener('click', () => db.collection('callbacks').doc(cb.id).update({ status: 'DONE' }));
+        }
+        el.querySelector('.act-cb-del').addEventListener('click', () => {
+          if (confirm('এই কলব্যাক রিকোয়েস্ট মুছে ফেলতে চান?')) db.collection('callbacks').doc(cb.id).delete();
+        });
+        wrap.appendChild(el);
+      });
+    }
+
+    function listenAdminCallbacks() {
+      if (cbUnsubscribe) cbUnsubscribe();
+      cbUnsubscribe = db.collection('callbacks').orderBy('createdAt', 'desc').onSnapshot((snap) => {
+        callbacksCache = [];
+        snap.forEach((doc) => callbacksCache.push({ id: doc.id, ...doc.data() }));
+        renderAdminCallbacks();
+      }, () => {});
+    }
+
+    // Save Feature Toggles from Admin
+    document.getElementById('saveFeaturesBtn').addEventListener('click', async () => {
+      const payload = {
+        showSlots: document.getElementById('togSlots').checked,
+        showMatcher: document.getElementById('togMatcher').checked,
+        showShortlist: document.getElementById('togShortlist').checked,
+        showCallback: document.getElementById('togCallback').checked
+      };
+      try {
+        await db.collection('settings').doc('general').set(payload, { merge: true });
+        showToast('✅ ফিচার সেটিংস আপডেট হয়েছে!');
+      } catch (err) { alert('সেভ হয়নি: ' + err.message); }
+    });
+
+    // Admin Tab Switcher
+    document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.admin-tab-pane').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const target = document.getElementById(btn.dataset.tab);
+        if (target) target.classList.add('active');
+      });
+    });
+
+    // Analytics Tracking
     function recordVisitOnce() {
       if (window.location.hash === '#admin') return;
-      const flag = 'spa_visited_' + todayKey;
-      if (sessionStorage.getItem(flag)) return;
-      sessionStorage.setItem(flag, '1');
+      if (sessionStorage.getItem('spa_visited_' + todayKey)) return;
+      sessionStorage.setItem('spa_visited_' + todayKey, '1');
       db.collection('analytics').doc(todayKey).set({ visits: inc, updatedAt: Date.now() }, { merge: true }).catch(() => {});
       db.collection('analytics').doc('summary').set({ visits: inc, updatedAt: Date.now() }, { merge: true }).catch(() => {});
     }
-
     function recordWaClick() {
       db.collection('analytics').doc(todayKey).set({ waClicks: inc, updatedAt: Date.now() }, { merge: true }).catch(() => {});
       db.collection('analytics').doc('summary').set({ waClicks: inc, updatedAt: Date.now() }, { merge: true }).catch(() => {});
     }
-
     recordVisitOnce();
 
     function listenAdminAnalytics() {
@@ -1886,96 +1910,207 @@
       }, () => {});
     }
 
-    // PWA Install Prompt
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      const pwaBtn = document.getElementById('pwaInstallBtn');
-      if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+    // ================= CUSTOMER, REVENUE & AUTO-REPEAT CRM =================
+    document.getElementById('crmDate').value = todayKey;
+
+    function populateCrmPackageDropdown() {
+      const sel = document.getElementById('crmPackage');
+      if (!sel) return;
+      const visiblePkgs = packagesCache.filter((p) => p.name.trim() || p.price.trim());
+      let html = '<option value="" data-price="">-- প্যাকেজ বেছে নিন --</option>';
+      visiblePkgs.forEach((p) => {
+        const numPrice = parsePriceToNumber(p.price);
+        const label = p.price ? `${p.name} (${p.price})` : p.name;
+        html += `<option value="${escapeHtml(p.name)}" data-price="${numPrice}">${escapeHtml(label)}</option>`;
+      });
+      html += '<option value="কাস্টম প্যাকেজ" data-price="">অন্যান্য / কাস্টম প্যাকেজ</option>';
+      sel.innerHTML = html;
+    }
+
+    document.getElementById('crmPackage').addEventListener('change', (e) => {
+      const priceVal = e.target.selectedOptions[0]?.getAttribute('data-price') || '';
+      if (priceVal) document.getElementById('crmAmount').value = priceVal;
     });
 
+    function updateLiveRepeatHint() {
+      const hint = document.getElementById('crmRepeatHint');
+      const norm = normalizePhone(document.getElementById('crmPhone').value);
+      if (norm.length < 6) { hint.className = 'repeat-check-hint'; hint.textContent = ''; return; }
+      const prevMatches = customersCache.filter((c) => normalizePhone(c.phone) === norm);
+      if (prevMatches.length > 0) {
+        const last = prevMatches[0];
+        hint.className = 'repeat-check-hint is-repeat';
+        hint.textContent = `🔁 রিপিট কাস্টমার! আগে ${prevMatches.length} বার এসেছেন (সর্বশেষ: ${last.dateKey || ''}${last.name ? ' • ' + last.name : ''})`;
+        if (!document.getElementById('crmName').value.trim() && last.name) document.getElementById('crmName').value = last.name;
+      } else {
+        hint.className = 'repeat-check-hint is-new';
+        hint.textContent = '🆕 নতুন কাস্টমার (১ম ভিজিট)';
+      }
+    }
+    document.getElementById('crmPhone').addEventListener('input', updateLiveRepeatHint);
+
+    document.getElementById('crmSaveBtn').addEventListener('click', async () => {
+      const dateKey = document.getElementById('crmDate').value || todayKey;
+      const name = document.getElementById('crmName').value.trim() || 'Guest';
+      const phone = normalizePhone(document.getElementById('crmPhone').value);
+      const packageName = document.getElementById('crmPackage').value || 'স্ট্যান্ডার্ড সেশন';
+      const amount = Number(document.getElementById('crmAmount').value) || 0;
+      const note = document.getElementById('crmNote').value.trim();
+
+      if (!phone || phone.length < 6) { alert('অনুগ্রহ করে সঠিক ফোন নম্বর লিখুন।'); return; }
+      if (amount <= 0) { alert('অনুগ্রহ করে টাকার পরিমাণ লিখুন।'); return; }
+
+      const btn = document.getElementById('crmSaveBtn');
+      btn.disabled = true; btn.textContent = 'সেভ হচ্ছে...';
+      try {
+        await db.collection('customers').add({ dateKey, name, phone, packageName, amount, note, createdAt: Date.now() });
+        document.getElementById('crmName').value = '';
+        document.getElementById('crmPhone').value = '';
+        document.getElementById('crmAmount').value = '';
+        document.getElementById('crmNote').value = '';
+        document.getElementById('crmPackage').selectedIndex = 0;
+        document.getElementById('crmRepeatHint').className = 'repeat-check-hint';
+        showToast('✅ কাস্টমার ও আয়ের হিসাব সেভ হয়েছে!');
+      } catch (err) { alert('সেভ হয়নি: ' + err.message); }
+      finally { btn.disabled = false; btn.textContent = '✅ কাস্টমার এন্ট্রি সেভ করুন'; }
+    });
+
+    document.querySelectorAll('.crm-pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.crm-pill-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        crmFilter = btn.dataset.crmFilter;
+        renderCrmDashboard();
+      });
+    });
+    document.getElementById('crmSearchInput').addEventListener('input', (e) => { crmSearch = e.target.value.trim().toLowerCase(); renderCrmDashboard(); });
+
+    function renderCrmDashboard() {
+      const phoneCounts = {};
+      customersCache.forEach((c) => { const p = normalizePhone(c.phone); if (p) phoneCounts[p] = (phoneCounts[p] || 0) + 1; });
+
+      let todayRev = 0, todayCnt = 0, monthRev = 0, monthCnt = 0, totalRev = 0, repeatVisits = 0;
+      customersCache.forEach((c) => {
+        const amt = Number(c.amount) || 0;
+        const dKey = c.dateKey || '';
+        const p = normalizePhone(c.phone);
+        totalRev += amt;
+        if (dKey === todayKey) { todayRev += amt; todayCnt++; }
+        if (dKey.startsWith(currentMonthKey)) { monthRev += amt; monthCnt++; }
+        if (p && phoneCounts[p] > 1) repeatVisits++;
+      });
+
+      document.getElementById('crmTodayRev').textContent = formatBdt(todayRev);
+      document.getElementById('crmTodayCount').textContent = todayCnt;
+      document.getElementById('crmMonthRev').textContent = formatBdt(monthRev);
+      document.getElementById('crmMonthCount').textContent = monthCnt;
+      document.getElementById('crmTotalRev').textContent = formatBdt(totalRev);
+      document.getElementById('crmTotalCount').textContent = customersCache.length;
+      document.getElementById('crmRepeatCount').textContent = repeatVisits;
+
+      let list = customersCache.filter((c) => {
+        const dKey = c.dateKey || '';
+        const p = normalizePhone(c.phone);
+        if (crmFilter === 'TODAY' && dKey !== todayKey) return false;
+        if (crmFilter === 'MONTH' && !dKey.startsWith(currentMonthKey)) return false;
+        if (crmFilter === 'REPEAT' && !(p && phoneCounts[p] > 1)) return false;
+        if (crmSearch && !`${c.name || ''} ${c.phone || ''} ${c.packageName || ''} ${c.note || ''}`.toLowerCase().includes(crmSearch)) return false;
+        return true;
+      });
+
+      const filteredSum = list.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
+      document.getElementById('crmFilteredSummary').textContent = `${list.length} টি • ${formatBdt(filteredSum)}`;
+
+      const wrap = document.getElementById('crmListWrap');
+      if (!list.length) { wrap.innerHTML = '<div style="font-size:12px; color:#a799ba; text-align:center; padding:14px;">এই ফিল্টারে কোনো এন্ট্রি নেই।</div>'; return; }
+      wrap.innerHTML = '';
+      list.forEach((c) => {
+        const p = normalizePhone(c.phone);
+        const count = phoneCounts[p] || 1;
+        const isRep = count > 1;
+        const el = document.createElement('div');
+        el.className = 'crm-entry';
+        el.innerHTML = `
+          <div class="crm-top">
+            <div class="crm-name">${escapeHtml(c.name || 'Guest')}<span class="crm-badge ${isRep ? 'repeat' : 'new'}">${isRep ? `🔁 Repeat (${count})` : '🆕 New'}</span></div>
+            <div class="crm-amount">${formatBdt(c.amount)}</div>
+          </div>
+          <div class="crm-meta">📞 <b>${escapeHtml(c.phone || '')}</b> • 📅 ${escapeHtml(c.dateKey || '')}<br/>💎 ${escapeHtml(c.packageName || '')}${c.note ? ' • 📝 ' + escapeHtml(c.note) : ''}</div>
+          <div class="admin-actions">
+            <a class="btn-sm btn-move-sm" href="tel:${escapeHtml(p)}">📞 কল</a>
+            <a class="btn-sm btn-status-avail" href="https://wa.me/${normalizeWa(p)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <button type="button" class="btn-sm btn-red-sm act-crm-del">🗑️ ডিলিট</button>
+          </div>`;
+        el.querySelector('.act-crm-del').addEventListener('click', () => {
+          if (confirm(`${c.name} এন্ট্রিটি মুছে ফেলতে চান?`)) db.collection('customers').doc(c.id).delete();
+        });
+        wrap.appendChild(el);
+      });
+    }
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      if (!customersCache.length) { alert('ডাউনলোড করার মতো কোনো ডেটা নেই।'); return; }
+      const phoneCounts = {};
+      customersCache.forEach((c) => { const p = normalizePhone(c.phone); if (p) phoneCounts[p] = (phoneCounts[p] || 0) + 1; });
+      const csvEsc = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+      const rows = [['Date', 'Name', 'Phone', 'Package', 'Amount (BDT)', 'Status', 'Visits', 'Note']];
+      customersCache.forEach((c) => {
+        const p = normalizePhone(c.phone);
+        const cnt = phoneCounts[p] || 1;
+        rows.push([c.dateKey, c.name, c.phone, c.packageName, c.amount, cnt > 1 ? 'Repeat' : 'New', cnt, c.note]);
+      });
+      const blob = new Blob(['\uFEFF' + rows.map((r) => r.map(csvEsc).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `Gulshan-Spa-Customers-${todayKey}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      showToast('📥 CSV ফাইল ডাউনলোড হয়েছে!');
+    });
+
+    function listenAdminCustomers() {
+      if (crmUnsubscribe) crmUnsubscribe();
+      crmUnsubscribe = db.collection('customers').orderBy('createdAt', 'desc').onSnapshot((snap) => {
+        customersCache = [];
+        snap.forEach((doc) => customersCache.push({ id: doc.id, ...doc.data() }));
+        renderCrmDashboard();
+        updateLiveRepeatHint();
+      }, () => {});
+    }
+
+    // PWA & Meta Pixel
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); deferredInstallPrompt = e;
+      document.getElementById('pwaInstallBtn').style.display = 'inline-flex';
+    });
     document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
       if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      document.getElementById('pwaInstallBtn').style.display = 'none';
+      deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null; document.getElementById('pwaInstallBtn').style.display = 'none';
     });
 
-    // Dynamic Meta Pixel Loader
     function initMetaPixel(rawId) {
       const cleanId = String(rawId || '').replace(/\D/g, '');
       if (!cleanId || cleanId === loadedPixelId) return;
       loadedPixelId = cleanId;
       if (!window.fbq) {
-        (function(f,b,e,v,n,t,s){
-          if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-          n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-          n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
-          s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
-        })(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        (function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);})(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
       }
-      window.fbq('init', cleanId);
-      window.fbq('track', 'PageView');
+      window.fbq('init', cleanId); window.fbq('track', 'PageView');
     }
 
-    // Track WhatsApp Booking Clicks (Analytics + Meta Pixel)
     document.addEventListener('click', (e) => {
-      const link = e.target.closest('.book-btn, .pkg-book-btn, .wa-track-link');
-      if (link) {
+      if (e.target.closest('.book-btn, .pkg-book-btn, .wa-track-link')) {
         recordWaClick();
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'Contact');
-        }
+        if (typeof window.fbq === 'function') window.fbq('track', 'Contact');
       }
     });
 
-    function showToast(msg) {
-      const t = document.getElementById('toastMsg');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
-    }
-
-    function normalizeWa(raw) {
-      let digits = String(raw || '').replace(/\D/g, '');
-      if (digits.startsWith('01')) digits = '88' + digits;
-      if (!digits) digits = '8801882168654';
-      return digits;
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // Direct Profile Share (?code=101)
+    // Share Profile Link
     async function shareProfileLink(profile) {
       if (!profile) return;
-      const baseUrl = window.location.origin + window.location.pathname;
-      const shareUrl = `${baseUrl}?code=${encodeURIComponent(profile.code)}`;
-      const title = `${profile.name} (Code: ${profile.code}) - ${siteSettings.spaName}`;
-      const text = currentLang === 'en'
-        ? `Check out ${profile.name} (Code: ${profile.code}) at ${siteSettings.spaName}`
-        : `${siteSettings.spaName}-এর ${profile.name} (Code: ${profile.code}) প্রোফাইল দেখুন:`;
-
-      if (navigator.share) {
-        try {
-          await navigator.share({ title, text, url: shareUrl });
-          return;
-        } catch (e) {}
-      }
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        showToast(currentLang === 'en' ? '✅ Profile link copied!' : '✅ প্রোফাইল লিংক কপি হয়েছে!');
-      } catch (e) {
-        prompt(currentLang === 'en' ? 'Copy profile link:' : 'লিংকটি কপি করুন:', shareUrl);
-      }
+      const shareUrl = `${window.location.origin + window.location.pathname}?code=${encodeURIComponent(profile.code)}`;
+      if (navigator.share) { try { await navigator.share({ title: profile.name, url: shareUrl }); return; } catch (e) {} }
+      try { await navigator.clipboard.writeText(shareUrl); showToast('✅ প্রোফাইল লিংক কপি হয়েছে!'); }
+      catch (e) { prompt('লিংকটি কপি করুন:', shareUrl); }
     }
 
     // Apply Language UI
@@ -1985,8 +2120,11 @@
       document.getElementById('langToggleBtn').textContent = t.langBtn;
       document.getElementById('pwaInstallBtn').textContent = t.pwaBtn;
       document.getElementById('navHomeLink').textContent = t.navHome;
+      document.getElementById('navSlotLink').textContent = t.navSlot;
       document.getElementById('navPkgLink').textContent = t.navPkg;
+      document.getElementById('navMatcherLink').textContent = t.navMatcher;
       document.getElementById('navBookLink').textContent = t.navBook;
+      document.getElementById('navCbLink').textContent = t.navCb;
       document.getElementById('navRoomLink').textContent = t.navRoom;
       document.getElementById('navFaqLink').textContent = t.navFaq;
       document.getElementById('navTgLink').textContent = t.navTg;
@@ -1994,9 +2132,15 @@
       document.getElementById('trust2').textContent = t.trust2;
       document.getElementById('trust3').textContent = t.trust3;
       document.getElementById('trust4').textContent = t.trust4;
+      document.getElementById('slotsHeading').textContent = t.slotsHeading;
+      document.getElementById('slotsSubBadge').textContent = t.slotsSub;
+      document.getElementById('matcherHeading').textContent = t.matcherHeading;
+      document.getElementById('matcherBadge').textContent = t.matcherBadge;
+      document.getElementById('mq1').textContent = t.mq1;
+      document.getElementById('mq2').textContent = t.mq2;
+      document.getElementById('mq3').textContent = t.mq3;
       document.getElementById('tgTitle').innerHTML = t.tgTitle;
       document.getElementById('tgDesc').textContent = t.tgDesc;
-      document.getElementById('tgBtnTxt').textContent = t.tgBtn;
       document.getElementById('roomTitle').textContent = t.roomTitle;
       document.getElementById('pkgSecTitle').textContent = t.pkgTitle;
       document.getElementById('qbTitle').textContent = t.qbTitle;
@@ -2006,26 +2150,29 @@
       document.getElementById('qbProfLbl').textContent = t.qbProfLbl;
       document.getElementById('qbTimeLbl').textContent = t.qbTimeLbl;
       document.getElementById('qbSubmitTxt').textContent = t.qbSubmit;
-      document.getElementById('collHeading').textContent = t.collHeading;
       document.getElementById('profileSearchInput').placeholder = t.searchPh;
-      document.getElementById('lbWa').textContent = t.lbWa;
-      document.getElementById('lbShareBtn').textContent = t.lbShare;
+      document.getElementById('cbHeading').textContent = t.cbHeading;
+      document.getElementById('cbBadge').textContent = t.cbBadge;
+      document.getElementById('cbSub').textContent = t.cbSub;
+      document.getElementById('cbPhoneLbl').textContent = t.cbPhoneLbl;
+      document.getElementById('cbNameLbl').textContent = t.cbNameLbl;
+      document.getElementById('cbTimeLbl').textContent = t.cbTimeLbl;
+      document.getElementById('cbSubmitBtn').textContent = t.cbBtn;
       document.getElementById('revHeading').textContent = t.revHeading;
       document.getElementById('faqHeading').textContent = t.faqHeading;
       document.getElementById('faqBadge').textContent = t.faqBadge;
 
-      // Time slots
       const timeSel = document.getElementById('qbTime');
       const prevIdx = timeSel.selectedIndex >= 0 ? timeSel.selectedIndex : 0;
       timeSel.innerHTML = t.qbTimes.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
       timeSel.selectedIndex = Math.min(prevIdx, t.qbTimes.length - 1);
 
-      // FAQs
       document.getElementById('faqListContainer').innerHTML = t.faqs
         .map(([q, a]) => `<details class="faq-item"><summary>${escapeHtml(q)}</summary><div class="faq-ans">${escapeHtml(a)}</div></details>`)
         .join('');
 
       updateLiveOpenStatus();
+      renderPublicSlots();
       populateBookingDropdowns();
       renderPublicGrid();
     }
@@ -2036,212 +2183,106 @@
       applyLanguage();
     });
 
-    // Room Slider Functions
+    // Room Slider
     function renderRoomSlider() {
       const sec = document.getElementById('roomGallerySection');
       const navLink = document.getElementById('navRoomLink');
-      const slider = document.getElementById('roomSlider');
-      if (!roomsCache.length) {
-        sec.style.display = 'none';
-        navLink.style.display = 'none';
-        return;
-      }
-      sec.style.display = 'block';
-      navLink.style.display = 'flex';
-      slider.innerHTML = roomsCache
-        .map((r) => `
-          <div class="room-slide">
-            <img src="${r.photoBase64}" alt="${escapeHtml(r.caption || 'Spa Room')}" loading="lazy" />
-            ${r.caption ? `<div class="room-cap">${escapeHtml(r.caption)}</div>` : ''}
-          </div>`)
-        .join('');
+      if (!roomsCache.length) { sec.style.display = 'none'; navLink.style.display = 'none'; return; }
+      sec.style.display = 'block'; navLink.style.display = 'flex';
+      document.getElementById('roomSlider').innerHTML = roomsCache.map((r) => `
+        <div class="room-slide"><img src="${r.photoBase64}" alt="${escapeHtml(r.caption || 'Spa Room')}" loading="lazy" />${r.caption ? `<div class="room-cap">${escapeHtml(r.caption)}</div>` : ''}</div>`).join('');
     }
-
     function renderAdminRooms() {
       const list = document.getElementById('adminRoomList');
       document.getElementById('adminRoomCount').textContent = `${roomsCache.length} / 6`;
-      if (!roomsCache.length) {
-        list.innerHTML = '<div style="font-size:12px; color:#a799ba; text-align:center; padding:8px;">কোনো রুমের ছবি যোগ করা হয়নি।</div>';
-        return;
-      }
+      if (!roomsCache.length) { list.innerHTML = '<div style="font-size:12px; color:#a799ba; text-align:center; padding:8px;">কোনো রুমের ছবি নেই।</div>'; return; }
       list.innerHTML = '';
       roomsCache.forEach((r, idx) => {
         const row = document.createElement('div');
         row.className = 'admin-item';
-        row.innerHTML = `
-          <img class="admin-room-thumb" src="${r.photoBase64}" alt="Room" />
-          <div class="admin-info">
-            <div class="admin-info-top">${escapeHtml(r.caption || ('Room Photo #' + (idx + 1)))}</div>
-            <div class="admin-actions" style="margin-top:6px;">
-              <button type="button" class="btn-sm btn-red-sm act-room-del">🗑️ ডিলিট</button>
-            </div>
-          </div>`;
-        row.querySelector('.act-room-del').addEventListener('click', async () => {
-          if (!confirm('এই রুমের ছবিটি মুছে ফেলতে চান?')) return;
-          const updated = roomsCache.filter((_, i) => i !== idx);
-          try {
-            await db.collection('settings').doc('roomGallery').set({ items: updated, updatedAt: Date.now() });
-            showToast('রুমের ছবি ডিলিট হয়েছে');
-          } catch (err) {
-            alert('ডিলিট হয়নি: ' + err.message);
-          }
+        row.innerHTML = `<img class="admin-room-thumb" src="${r.photoBase64}" alt="Room" /><div class="admin-info"><div class="admin-info-top">${escapeHtml(r.caption || ('Room #' + (idx + 1)))}</div><div class="admin-actions" style="margin-top:6px;"><button type="button" class="btn-sm btn-red-sm act-room-del">🗑️ ডিলিট</button></div></div>`;
+        row.querySelector('.act-room-del').addEventListener('click', () => {
+          if (confirm('রুমের ছবি মুছে ফেলতে চান?')) db.collection('settings').doc('roomGallery').set({ items: roomsCache.filter((_, i) => i !== idx), updatedAt: Date.now() });
         });
         list.appendChild(row);
       });
     }
-
-    document.getElementById('roomPrevBtn').addEventListener('click', () => {
-      document.getElementById('roomSlider').scrollBy({ left: -280, behavior: 'smooth' });
-    });
-    document.getElementById('roomNextBtn').addEventListener('click', () => {
-      document.getElementById('roomSlider').scrollBy({ left: 280, behavior: 'smooth' });
-    });
-
-    db.collection('settings').doc('roomGallery').onSnapshot((doc) => {
-      roomsCache = doc.exists && doc.data() && Array.isArray(doc.data().items) ? doc.data().items : [];
-      renderRoomSlider();
-      renderAdminRooms();
-    }, () => {});
+    document.getElementById('roomPrevBtn').addEventListener('click', () => document.getElementById('roomSlider').scrollBy({ left: -280, behavior: 'smooth' }));
+    document.getElementById('roomNextBtn').addEventListener('click', () => document.getElementById('roomSlider').scrollBy({ left: 280, behavior: 'smooth' }));
+    db.collection('settings').doc('roomGallery').onSnapshot((doc) => { roomsCache = doc.exists && Array.isArray(doc.data().items) ? doc.data().items : []; renderRoomSlider(); renderAdminRooms(); }, () => {});
 
     document.getElementById('addRoomPhotoBtn').addEventListener('click', async () => {
-      if (roomsCache.length >= 6) {
-        alert('সর্বোচ্চ ৬টি রুমের ছবি রাখা যাবে। নতুন ছবি যোগ করতে আগে একটি ডিলিট করুন।');
-        return;
-      }
+      if (roomsCache.length >= 6) { alert('সর্বোচ্চ ৬টি রুমের ছবি রাখা যাবে।'); return; }
       const file = document.getElementById('roomPhotoInput').files[0];
-      const caption = document.getElementById('roomCaptionInput').value.trim();
-      if (!file) { alert('অনুগ্রহ করে একটি রুমের ছবি সিলেক্ট করুন'); return; }
-
-      const btn = document.getElementById('addRoomPhotoBtn');
-      btn.disabled = true;
-      btn.textContent = 'আপলোড হচ্ছে...';
+      if (!file) { alert('রুমের ছবি সিলেক্ট করুন'); return; }
+      const btn = document.getElementById('addRoomPhotoBtn'); btn.disabled = true; btn.textContent = 'আপলোড হচ্ছে...';
       try {
         const base64 = await compressImage(file, 640, 420, 0.72);
-        const updated = [...roomsCache, { photoBase64: base64, caption, addedAt: Date.now() }];
-        await db.collection('settings').doc('roomGallery').set({ items: updated, updatedAt: Date.now() });
-        document.getElementById('roomCaptionInput').value = '';
-        document.getElementById('roomPhotoInput').value = '';
-        showToast('✅ রুমের ছবি স্লাইডারে যোগ হয়েছে!');
-      } catch (err) {
-        alert('আপলোড হয়নি: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '+ স্লাইডারে ছবি যোগ করুন';
-      }
+        await db.collection('settings').doc('roomGallery').set({ items: [...roomsCache, { photoBase64: base64, caption: document.getElementById('roomCaptionInput').value.trim(), addedAt: Date.now() }], updatedAt: Date.now() });
+        document.getElementById('roomCaptionInput').value = ''; document.getElementById('roomPhotoInput').value = '';
+        showToast('✅ রুমের ছবি যোগ হয়েছে!');
+      } catch (err) { alert('আপলোড হয়নি: ' + err.message); }
+      finally { btn.disabled = false; btn.textContent = '+ স্লাইডারে ছবি যোগ করুন'; }
     });
 
-    // Populate Smart Booking Form Dropdowns
+    // Booking Dropdowns
     function populateBookingDropdowns() {
       const pkgSel = document.getElementById('qbPackage');
       const profSel = document.getElementById('qbProfile');
       const t = i18n[currentLang];
       if (pkgSel) {
-        const prevPkg = pkgSel.value;
+        const prev = pkgSel.value;
         const visiblePkgs = packagesCache.filter((p) => p.name.trim() || p.price.trim());
-        pkgSel.innerHTML = visiblePkgs.length
-          ? visiblePkgs.map((p) => {
-              const label = p.price ? `${p.name} (${p.price})` : p.name;
-              return `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`;
-            }).join('')
-          : '<option value="Standard Session">Standard Session</option>';
-        if (prevPkg && Array.from(pkgSel.options).some((o) => o.value === prevPkg)) pkgSel.value = prevPkg;
+        pkgSel.innerHTML = visiblePkgs.length ? visiblePkgs.map((p) => `<option value="${escapeHtml(p.price ? p.name + ' (' + p.price + ')' : p.name)}">${escapeHtml(p.price ? p.name + ' (' + p.price + ')' : p.name)}</option>`).join('') : '<option value="Standard">Standard</option>';
+        if (prev && Array.from(pkgSel.options).some((o) => o.value === prev)) pkgSel.value = prev;
       }
       if (profSel) {
-        const prevProf = profSel.value;
+        const prev = profSel.value;
         let opts = `<option value="${escapeHtml(t.qbAnyProf)}">${escapeHtml(t.qbAnyProf)}</option>`;
-        profilesCache.filter((p) => p.status !== 'BUSY').forEach((p) => {
-          const val = `${p.name} (Code: ${p.code})`;
-          opts += `<option value="${escapeHtml(val)}">${escapeHtml(val)} — Available</option>`;
-        });
-        profilesCache.filter((p) => p.status === 'BUSY').forEach((p) => {
-          const val = `${p.name} (Code: ${p.code})`;
-          opts += `<option value="${escapeHtml(val)}">${escapeHtml(val)} — Busy</option>`;
-        });
+        profilesCache.filter((p) => p.status !== 'BUSY').forEach((p) => { const v = `${p.name} (Code: ${p.code})`; opts += `<option value="${escapeHtml(v)}">${escapeHtml(v)} — Available</option>`; });
+        profilesCache.filter((p) => p.status === 'BUSY').forEach((p) => { const v = `${p.name} (Code: ${p.code})`; opts += `<option value="${escapeHtml(v)}">${escapeHtml(v)} — Busy</option>`; });
         profSel.innerHTML = opts;
-        if (prevProf && Array.from(profSel.options).some((o) => o.value === prevProf)) profSel.value = prevProf;
+        if (prev && Array.from(profSel.options).some((o) => o.value === prev)) profSel.value = prev;
       }
+      populateCrmPackageDropdown();
     }
 
-    // Smart Booking Submit
     document.getElementById('qbSubmitBtn').addEventListener('click', () => {
       const pkg = document.getElementById('qbPackage').value || 'Spa Package';
       const prof = document.getElementById('qbProfile').value || 'Any Available';
       const time = document.getElementById('qbTime').value || 'Today';
-      const waDigits = normalizeWa(siteSettings.waNum);
-      const msg = currentLang === 'en'
-        ? `Hello, I want to book a session at ${siteSettings.spaName}.\n• Package: ${pkg}\n• Choice: ${prof}\n• Arrival Time: ${time}`
-        : `আসসালামু আলাইকুম, আমি ${siteSettings.spaName}-তে বুকিং করতে চাই।\n• প্যাকেজ: ${pkg}\n• পছন্দ: ${prof}\n• আসার সময়: ${time}`;
-      window.open('https://wa.me/' + waDigits + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      const msg = `আসসালামু আলাইকুম, আমি ${siteSettings.spaName}-তে বুকিং করতে চাই।\n• প্যাকেজ: ${pkg}\n• পছন্দ: ${prof}\n• আসার সময়: ${time}`;
+      window.open('https://wa.me/' + normalizeWa(siteSettings.waNum) + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     });
 
-    // Packages Helpers
+    // Packages & Reviews
     function normalizePackages(rawList) {
       const out = [];
       for (let i = 0; i < 10; i++) {
         const src = Array.isArray(rawList) && rawList[i] ? rawList[i] : defaultPackages[i];
-        out.push({
-          name: typeof src.name === 'string' ? src.name : defaultPackages[i].name,
-          duration: typeof src.duration === 'string' ? src.duration : '',
-          price: typeof src.price === 'string' ? src.price : ''
-        });
+        out.push({ name: typeof src.name === 'string' ? src.name : defaultPackages[i].name, duration: typeof src.duration === 'string' ? src.duration : '', price: typeof src.price === 'string' ? src.price : '' });
       }
       return out;
     }
 
     function renderPublicPackages() {
       const box = document.getElementById('publicPackageList');
-      if (!box) return;
       const visible = packagesCache.filter((p) => p.name.trim() || p.price.trim());
-      if (!visible.length) {
-        box.innerHTML = '<div class="pkg-row"><span class="pkg-name">বিস্তারিত প্যাকেজ জানতে WhatsApp-এ মেসেজ দিন।</span></div>';
-      } else {
-        const waDigits = normalizeWa(siteSettings.waNum);
-        box.innerHTML = visible.map((p) => {
-          const msg = 'আসসালামু আলাইকুম, আমি ' + siteSettings.spaName + '-এর "' + p.name + '"' + (p.price ? ' (' + p.price + ')' : '') + ' প্যাকেজটি বুক করতে চাই।';
-          const waHref = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(msg);
-          return `
-            <div class="pkg-row">
-              <div class="pkg-meta">
-                <div class="pkg-name">${escapeHtml(p.name)}</div>
-                ${p.duration.trim() ? `<div class="pkg-dur">${escapeHtml(p.duration)}</div>` : ''}
-              </div>
-              <div class="pkg-right">
-                <div class="pkg-price">${escapeHtml(p.price)}</div>
-                <a class="pkg-book-btn" href="${waHref}" target="_blank" rel="noopener">Book ↗</a>
-              </div>
-            </div>`;
-        }).join('');
-      }
+      const waDigits = normalizeWa(siteSettings.waNum);
+      box.innerHTML = visible.length ? visible.map((p) => {
+        const msg = 'আসসালামু আলাইকুম, আমি ' + siteSettings.spaName + '-এর "' + p.name + '"' + (p.price ? ' (' + p.price + ')' : '') + ' প্যাকেজটি বুক করতে চাই।';
+        return `<div class="pkg-row"><div class="pkg-meta"><div class="pkg-name">${escapeHtml(p.name)}</div>${p.duration.trim() ? `<div class="pkg-dur">${escapeHtml(p.duration)}</div>` : ''}</div><div class="pkg-right"><div class="pkg-price">${escapeHtml(p.price)}</div><a class="pkg-book-btn" href="https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Book ↗</a></div></div>`;
+      }).join('') : '<div class="pkg-row"><span class="pkg-name">বিস্তারিত জানতে WhatsApp-এ মেসেজ দিন।</span></div>';
       populateBookingDropdowns();
     }
 
     function renderAdminPackages() {
-      const wrap = document.getElementById('adminPackageInputs');
-      if (!wrap) return;
-      wrap.innerHTML = packagesCache.map((p, i) => `
-        <div class="pkg-edit-box">
-          <div class="pkg-edit-num">প্যাকেজ #${i + 1}</div>
-          <input type="text" class="form-input pkg-in-name" data-idx="${i}" value="${escapeHtml(p.name)}" placeholder="প্যাকেজের নাম" style="margin-bottom:6px;" />
-          <div class="grid-2">
-            <input type="text" class="form-input pkg-in-dur" data-idx="${i}" value="${escapeHtml(p.duration)}" placeholder="সময় (যেমন: ১ ঘণ্টা)" />
-            <input type="text" class="form-input pkg-in-price" data-idx="${i}" value="${escapeHtml(p.price)}" placeholder="দাম (যেমন: ৬,০০০ টাকা)" />
-          </div>
-        </div>`).join('');
+      document.getElementById('adminPackageInputs').innerHTML = packagesCache.map((p, i) => `
+        <div class="pkg-edit-box"><div class="pkg-edit-num">প্যাকেজ #${i + 1}</div>
+        <input type="text" class="form-input pkg-in-name" data-idx="${i}" value="${escapeHtml(p.name)}" placeholder="প্যাকেজের নাম" style="margin-bottom:6px;" />
+        <div class="grid-2"><input type="text" class="form-input pkg-in-dur" data-idx="${i}" value="${escapeHtml(p.duration)}" placeholder="সময়" /><input type="text" class="form-input pkg-in-price" data-idx="${i}" value="${escapeHtml(p.price)}" placeholder="দাম" /></div></div>`).join('');
     }
 
-    function collectAdminPackages() {
-      const wrap = document.getElementById('adminPackageInputs');
-      const list = [];
-      for (let i = 0; i < 10; i++) {
-        const n = wrap.querySelector(`.pkg-in-name[data-idx="${i}"]`);
-        const d = wrap.querySelector(`.pkg-in-dur[data-idx="${i}"]`);
-        const pr = wrap.querySelector(`.pkg-in-price[data-idx="${i}"]`);
-        list.push({ name: n ? n.value.trim() : '', duration: d ? d.value.trim() : '', price: pr ? pr.value.trim() : '' });
-      }
-      return list;
-    }
-
-    // Reviews Helpers
     function normalizeReviews(rawList) {
       const out = [];
       for (let i = 0; i < 3; i++) {
@@ -2252,106 +2293,62 @@
     }
 
     function renderPublicReviews() {
-      const grid = document.getElementById('publicReviewsGrid');
-      const sec = document.getElementById('reviewsSection');
       const visible = reviewsCache.filter((r) => r.text.trim());
-      if (!visible.length) { sec.style.display = 'none'; return; }
-      sec.style.display = 'block';
-      grid.innerHTML = visible.map((r) => `
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">${escapeHtml(r.text)}</p>
-          ${r.author.trim() ? `<div class="review-author">— ${escapeHtml(r.author)}</div>` : ''}
-        </div>`).join('');
+      document.getElementById('reviewsSection').style.display = visible.length ? 'block' : 'none';
+      document.getElementById('publicReviewsGrid').innerHTML = visible.map((r) => `<div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">${escapeHtml(r.text)}</p>${r.author.trim() ? `<div class="review-author">— ${escapeHtml(r.author)}</div>` : ''}</div>`).join('');
     }
 
     function renderAdminReviews() {
-      const wrap = document.getElementById('adminReviewInputs');
-      wrap.innerHTML = reviewsCache.map((r, i) => `
-        <div class="pkg-edit-box">
-          <div class="pkg-edit-num">রিভিউ #${i + 1}</div>
-          <input type="text" class="form-input rev-in-author" data-idx="${i}" value="${escapeHtml(r.author)}" placeholder="নাম ও এলাকা" style="margin-bottom:6px;" />
-          <textarea rows="2" class="form-input rev-in-text" data-idx="${i}" placeholder="রিভিউ লেখা...">${escapeHtml(r.text)}</textarea>
-        </div>`).join('');
+      document.getElementById('adminReviewInputs').innerHTML = reviewsCache.map((r, i) => `
+        <div class="pkg-edit-box"><div class="pkg-edit-num">রিভিউ #${i + 1}</div>
+        <input type="text" class="form-input rev-in-author" data-idx="${i}" value="${escapeHtml(r.author)}" placeholder="নাম ও এলাকা" style="margin-bottom:6px;" />
+        <textarea rows="2" class="form-input rev-in-text" data-idx="${i}" placeholder="রিভিউ লেখা...">${escapeHtml(r.text)}</textarea></div>`).join('');
     }
 
     document.getElementById('saveReviewsBtn').addEventListener('click', async () => {
-      const btn = document.getElementById('saveReviewsBtn');
       const wrap = document.getElementById('adminReviewInputs');
-      const nextReviews = [];
-      for (let i = 0; i < 3; i++) {
-        nextReviews.push({
-          author: (wrap.querySelector(`.rev-in-author[data-idx="${i}"]`)?.value || '').trim(),
-          text: (wrap.querySelector(`.rev-in-text[data-idx="${i}"]`)?.value || '').trim()
-        });
-      }
-      btn.disabled = true;
-      btn.textContent = 'সেভ হচ্ছে...';
-      try {
-        await db.collection('settings').doc('general').set({ reviews: nextReviews }, { merge: true });
-        reviewsCache = normalizeReviews(nextReviews);
-        renderPublicReviews();
-        showToast('✅ ক্লায়েন্ট রিভিউ আপডেট হয়েছে!');
-      } catch (err) {
-        alert('রিভিউ সেভ হয়নি: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'রিভিউ সেভ করুন';
-      }
+      const next = [0, 1, 2].map((i) => ({ author: (wrap.querySelector(`.rev-in-author[data-idx="${i}"]`)?.value || '').trim(), text: (wrap.querySelector(`.rev-in-text[data-idx="${i}"]`)?.value || '').trim() }));
+      try { await db.collection('settings').doc('general').set({ reviews: next }, { merge: true }); reviewsCache = normalizeReviews(next); renderPublicReviews(); showToast('✅ রিভিউ আপডেট হয়েছে!'); }
+      catch (err) { alert('সেভ হয়নি: ' + err.message); }
     });
 
-    // Initial Cache Load
-    try {
-      const cachedPkg = JSON.parse(localStorage.getItem('gulshan_spa_10_packages'));
-      if (Array.isArray(cachedPkg)) packagesCache = normalizePackages(cachedPkg);
-    } catch (e) {}
-    renderPublicPackages();
-    renderAdminPackages();
-    renderPublicReviews();
-    renderAdminReviews();
-    applyLanguage();
+    try { const cp = JSON.parse(localStorage.getItem('gulshan_spa_10_packages')); if (Array.isArray(cp)) packagesCache = normalizePackages(cp); } catch (e) {}
+    renderPublicPackages(); renderAdminPackages(); renderPublicReviews(); renderAdminReviews(); renderPublicSlots(); renderAdminSlots(); applyLanguage();
     setInterval(updateLiveOpenStatus, 60000);
 
-    // Realtime Packages Sync
     db.collection('settings').doc('packagesList').onSnapshot((doc) => {
-      if (doc.exists && doc.data() && Array.isArray(doc.data().items)) {
+      if (doc.exists && Array.isArray(doc.data().items)) {
         packagesCache = normalizePackages(doc.data().items);
         try { localStorage.setItem('gulshan_spa_10_packages', JSON.stringify(packagesCache)); } catch (e) {}
         renderPublicPackages();
-        const adminWrap = document.getElementById('adminPackageInputs');
-        if (adminWrap && !adminWrap.contains(document.activeElement)) renderAdminPackages();
+        if (!document.getElementById('adminPackageInputs').contains(document.activeElement)) renderAdminPackages();
       }
     }, () => {});
 
     document.getElementById('savePackagesBtn').addEventListener('click', async () => {
-      const btn = document.getElementById('savePackagesBtn');
-      const nextList = collectAdminPackages();
-      btn.disabled = true;
-      btn.textContent = 'সেভ হচ্ছে...';
+      const wrap = document.getElementById('adminPackageInputs');
+      const nextList = Array.from({ length: 10 }, (_, i) => ({
+        name: (wrap.querySelector(`.pkg-in-name[data-idx="${i}"]`)?.value || '').trim(),
+        duration: (wrap.querySelector(`.pkg-in-dur[data-idx="${i}"]`)?.value || '').trim(),
+        price: (wrap.querySelector(`.pkg-in-price[data-idx="${i}"]`)?.value || '').trim()
+      }));
       try {
         await db.collection('settings').doc('packagesList').set({ items: nextList, updatedAt: Date.now() }, { merge: true });
         packagesCache = normalizePackages(nextList);
         try { localStorage.setItem('gulshan_spa_10_packages', JSON.stringify(packagesCache)); } catch (e) {}
-        renderPublicPackages();
-        showToast('✅ ১০টি প্যাকেজ আপডেট হয়েছে!');
-      } catch (err) {
-        alert('প্যাকেজ সেভ হয়নি: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'সব প্যাকেজ সেভ করুন';
-      }
+        renderPublicPackages(); showToast('✅ ১০টি প্যাকেজ আপডেট হয়েছে!');
+      } catch (err) { alert('সেভ হয়নি: ' + err.message); }
     });
 
     function getWatermarkHtml() {
-      const waDigits = normalizeWa(siteSettings.waNum);
-      const localNum = waDigits.startsWith('880') ? waDigits.slice(2) : waDigits;
+      const localNum = normalizeWa(siteSettings.waNum).replace(/^88/, '');
       const label = escapeHtml(siteSettings.spaName + ' • ' + localNum);
       return `<div class="wm-line">${label}</div><div class="wm-line">${label}</div><div class="wm-line">${label}</div>`;
     }
 
     function applySiteSettings() {
       const waDigits = normalizeWa(siteSettings.waNum);
-      const localNum = waDigits.startsWith('880') ? waDigits.slice(2) : waDigits;
+      const localNum = waDigits.replace(/^88/, '');
 
       document.title = siteSettings.spaName + ' - VIP Collection';
       document.getElementById('headerSpaName').textContent = siteSettings.spaName;
@@ -2359,26 +2356,32 @@
       document.getElementById('navTgLink').href = siteSettings.tgUrl;
 
       const noticeEl = document.getElementById('topNoticeBar');
-      if (siteSettings.topNotice && siteSettings.topNotice.trim()) {
-        noticeEl.textContent = siteSettings.topNotice.trim();
-        noticeEl.style.display = 'block';
-      } else {
-        noticeEl.style.display = 'none';
-      }
+      noticeEl.style.display = siteSettings.topNotice && siteSettings.topNotice.trim() ? 'block' : 'none';
+      noticeEl.textContent = siteSettings.topNotice || '';
 
       document.getElementById('openHoursDisplay').textContent = siteSettings.openHours || 'প্রতিদিন সকাল ১১টা – রাত ১১টা';
       updateLiveOpenStatus();
 
       const offerBadge = document.getElementById('offerBadgeEl');
-      if (siteSettings.offerText && siteSettings.offerText.trim()) {
-        offerBadge.textContent = siteSettings.offerText.trim();
-        offerBadge.style.display = 'inline-block';
-      } else {
-        offerBadge.style.display = 'none';
-      }
+      offerBadge.style.display = siteSettings.offerText && siteSettings.offerText.trim() ? 'inline-block' : 'none';
+      offerBadge.textContent = siteSettings.offerText || '';
 
-      const defaultMsg = encodeURIComponent('আসসালামু আলাইকুম, আমি ' + siteSettings.spaName + '-তে বুকিং করতে চাই।');
-      const waHref = 'https://wa.me/' + waDigits + '?text=' + defaultMsg;
+      // Apply 4 Feature Toggles
+      document.getElementById('liveSlotsSection').style.display = siteSettings.showSlots ? 'block' : 'none';
+      document.getElementById('navSlotLink').style.display = siteSettings.showSlots ? 'flex' : 'none';
+      document.getElementById('matcherSection').style.display = siteSettings.showMatcher ? 'block' : 'none';
+      document.getElementById('navMatcherLink').style.display = siteSettings.showMatcher ? 'flex' : 'none';
+      document.getElementById('callbackSection').style.display = siteSettings.showCallback ? 'block' : 'none';
+      document.getElementById('navCbLink').style.display = siteSettings.showCallback ? 'flex' : 'none';
+      updateShortlistBar();
+
+      // Sync Admin Form Fields
+      document.getElementById('togSlots').checked = !!siteSettings.showSlots;
+      document.getElementById('togMatcher').checked = !!siteSettings.showMatcher;
+      document.getElementById('togShortlist').checked = !!siteSettings.showShortlist;
+      document.getElementById('togCallback').checked = !!siteSettings.showCallback;
+
+      const waHref = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent('আসসালামু আলাইকুম, আমি ' + siteSettings.spaName + '-তে বুকিং করতে চাই।');
       document.getElementById('waFloatBtn').href = waHref;
       document.getElementById('navWaLink').href = waHref;
       document.getElementById('navWaLink').textContent = '💬 WhatsApp (' + localNum + ')';
@@ -2397,75 +2400,40 @@
       document.getElementById('setPixelId').value = siteSettings.metaPixelId || '';
 
       initMetaPixel(siteSettings.metaPixelId);
-      renderPublicPackages();
-      renderPublicReviews();
+      renderPublicPackages(); renderPublicReviews(); renderPublicSlots();
       if (profilesCache.length) renderPublicGrid();
     }
 
-    // Listen to Settings & Reviews in Realtime
     db.collection('settings').doc('general').onSnapshot((doc) => {
       if (doc.exists) {
         const d = doc.data();
-        if (d.spaName) siteSettings.spaName = d.spaName;
-        if (typeof d.topNotice === 'string') siteSettings.topNotice = d.topNotice;
-        if (typeof d.openHours === 'string' && d.openHours.trim()) siteSettings.openHours = d.openHours;
-        if (typeof d.openHourNum === 'number') siteSettings.openHourNum = d.openHourNum;
-        if (typeof d.closeHourNum === 'number') siteSettings.closeHourNum = d.closeHourNum;
-        if (typeof d.offerText === 'string') siteSettings.offerText = d.offerText;
-        if (d.tgUrl) siteSettings.tgUrl = d.tgUrl;
-        if (d.waNum) siteSettings.waNum = d.waNum;
-        if (typeof d.metaPixelId === 'string') siteSettings.metaPixelId = d.metaPixelId;
-        if (Array.isArray(d.reviews)) {
-          reviewsCache = normalizeReviews(d.reviews);
-          const revWrap = document.getElementById('adminReviewInputs');
-          if (revWrap && !revWrap.contains(document.activeElement)) renderAdminReviews();
-        }
+        Object.keys(siteSettings).forEach((k) => { if (d[k] !== undefined) siteSettings[k] = d[k]; });
+        if (Array.isArray(d.reviews)) { reviewsCache = normalizeReviews(d.reviews); if (!document.getElementById('adminReviewInputs').contains(document.activeElement)) renderAdminReviews(); }
+        if (Array.isArray(d.slots) && d.slots.length) { slotsCache = d.slots; if (!document.getElementById('adminSlotsList').contains(document.activeElement)) renderAdminSlots(); }
       }
       applySiteSettings();
     }, () => applySiteSettings());
 
-    // Open Lightbox Helper
+    // Lightbox & Profiles
     function openProfileLightbox(p) {
-      const waDigits = normalizeWa(siteSettings.waNum);
       const waMsg = 'আসসালামু আলাইকুম, আমি ' + p.name + ' (Code: ' + p.code + ')-এর জন্য ' + siteSettings.spaName + '-তে বুকিং করতে চাই।';
-      const waUrl = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(waMsg);
       currentLightboxProfile = p;
       document.getElementById('lbImg').src = p.photoBase64;
       document.getElementById('lbWatermark').innerHTML = getWatermarkHtml();
       document.getElementById('lbTitle').textContent = p.name;
       document.getElementById('lbSub').textContent = `Code: ${p.code} • Age: ${p.age || '23'} • Height: ${p.height || '5.4'} • Skin: ${p.skin || 'Fair'}`;
-      document.getElementById('lbWa').href = waUrl;
+      document.getElementById('lbWa').href = 'https://wa.me/' + normalizeWa(siteSettings.waNum) + '?text=' + encodeURIComponent(waMsg);
       document.getElementById('lbModal').classList.add('open');
     }
+    document.getElementById('lbShareBtn').addEventListener('click', () => { if (currentLightboxProfile) shareProfileLink(currentLightboxProfile); });
 
-    document.getElementById('lbShareBtn').addEventListener('click', () => {
-      if (currentLightboxProfile) shareProfileLink(currentLightboxProfile);
-    });
+    document.getElementById('profileSearchInput').addEventListener('input', (e) => { currentSearch = e.target.value.trim().toLowerCase(); renderPublicGrid(); });
+    document.getElementById('filterAllBtn').addEventListener('click', () => { currentFilter = 'ALL'; document.getElementById('filterAllBtn').classList.add('active'); document.getElementById('filterAvailBtn').classList.remove('active'); renderPublicGrid(); });
+    document.getElementById('filterAvailBtn').addEventListener('click', () => { currentFilter = 'AVAILABLE'; document.getElementById('filterAvailBtn').classList.add('active'); document.getElementById('filterAllBtn').classList.remove('active'); renderPublicGrid(); });
 
-    // Search & Filter Listeners
-    document.getElementById('profileSearchInput').addEventListener('input', (e) => {
-      currentSearch = e.target.value.trim().toLowerCase();
-      renderPublicGrid();
-    });
-
-    document.getElementById('filterAllBtn').addEventListener('click', () => {
-      currentFilter = 'ALL';
-      document.getElementById('filterAllBtn').classList.add('active');
-      document.getElementById('filterAvailBtn').classList.remove('active');
-      renderPublicGrid();
-    });
-    document.getElementById('filterAvailBtn').addEventListener('click', () => {
-      currentFilter = 'AVAILABLE';
-      document.getElementById('filterAvailBtn').classList.add('active');
-      document.getElementById('filterAllBtn').classList.remove('active');
-      renderPublicGrid();
-    });
-
-    // Render Public Cards
     function renderPublicGrid() {
       const grid = document.getElementById('cardsGrid');
       const stateBox = document.getElementById('publicStateBox');
-      const countBadge = document.getElementById('totalCount');
       const t = i18n[currentLang];
       const availProfiles = profilesCache.filter((p) => p.status !== 'BUSY');
 
@@ -2473,47 +2441,31 @@
       document.getElementById('filterAvailBtn').textContent = `${t.filterAvail} (${availProfiles.length})`;
 
       if (!profilesCache.length) {
-        grid.style.display = 'none';
-        stateBox.style.display = 'block';
-        stateBox.innerHTML = currentLang === 'en'
-          ? 'Collection is updating.<br/>Join our <b>Telegram Channel</b> or message us on WhatsApp.'
-          : 'আজকের কালেকশন আপডেট হচ্ছে।<br/>সরাসরি দেখতে আমাদের <b>টেলিগ্রাম চ্যানেলে</b> জয়েন করুন অথবা হোয়াটসঅ্যাপে মেসেজ দিন।';
-        countBadge.textContent = 'Today VIP';
-        populateBookingDropdowns();
-        return;
+        grid.style.display = 'none'; stateBox.style.display = 'block';
+        stateBox.innerHTML = 'আজকের কালেকশন আপডেট হচ্ছে। সরাসরি দেখতে আমাদের <b>টেলিগ্রাম</b> বা WhatsApp-এ যোগাযোগ করুন।';
+        document.getElementById('totalCount').textContent = 'Today VIP';
+        populateBookingDropdowns(); return;
       }
 
       let displayList = currentFilter === 'AVAILABLE' ? availProfiles : profilesCache;
-      if (currentSearch) {
-        displayList = displayList.filter((p) => {
-          const hay = `${p.name || ''} ${p.code || ''} ${p.skin || ''} ${p.age || ''}`.toLowerCase();
-          return hay.includes(currentSearch);
-        });
-      }
-
-      countBadge.textContent = availProfiles.length + ' Available';
+      if (currentSearch) displayList = displayList.filter((p) => `${p.name || ''} ${p.code || ''} ${p.skin || ''} ${p.age || ''}`.toLowerCase().includes(currentSearch));
+      document.getElementById('totalCount').textContent = availProfiles.length + ' Available';
 
       if (!displayList.length) {
-        grid.style.display = 'none';
-        stateBox.style.display = 'block';
-        stateBox.innerHTML = currentSearch
-          ? `"${escapeHtml(currentSearch)}" — ${currentLang === 'en' ? 'No matching profile found.' : 'কোনো প্রোফাইল পাওয়া যায়নি।'}`
-          : (currentLang === 'en' ? 'All therapists are currently in session. Message us on WhatsApp for the next slot.' : 'এই মুহূর্তে সবাই সেশনে ব্যস্ত আছেন।<br/>পরবর্তী স্লট বুক করতে সরাসরি <b>WhatsApp</b>-এ মেসেজ দিন।');
+        grid.style.display = 'none'; stateBox.style.display = 'block';
+        stateBox.innerHTML = currentSearch ? `"${escapeHtml(currentSearch)}" — কোনো প্রোফাইল পাওয়া যায়নি।` : 'এই মুহূর্তে সবাই সেশনে ব্যস্ত আছেন। পরবর্তী স্লটের জন্য WhatsApp-এ মেসেজ দিন।';
         return;
       }
 
-      stateBox.style.display = 'none';
-      grid.style.display = 'grid';
-
+      stateBox.style.display = 'none'; grid.style.display = 'grid';
       const waDigits = normalizeWa(siteSettings.waNum);
       const wmHtml = getWatermarkHtml();
       grid.innerHTML = '';
 
       displayList.forEach((p) => {
         const isBusy = p.status === 'BUSY';
+        const isSaved = shortlistIds.includes(p.id);
         const waMsg = 'আসসালামু আলাইকুম, আমি ' + p.name + ' (Code: ' + p.code + ')-এর জন্য ' + siteSettings.spaName + '-তে বুকিং করতে চাই।';
-        const waUrl = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(waMsg);
-
         const card = document.createElement('article');
         card.className = 'profile-card';
         card.innerHTML = `
@@ -2521,10 +2473,8 @@
             <img class="card-photo" src="${p.photoBase64}" alt="${escapeHtml(p.name)}" loading="lazy" draggable="false" />
             <div class="wm-overlay">${wmHtml}</div>
             <div class="vip-ribbon">VIP<br/>PREMIUM</div>
-            <div class="status-badge ${isBusy ? 'is-busy' : ''}">
-              <span class="status-dot"></span>
-              <span>${isBusy ? 'BUSY' : 'AVAILABLE'}</span>
-            </div>
+            <div class="status-badge ${isBusy ? 'is-busy' : ''}"><span class="status-dot"></span><span>${isBusy ? 'BUSY' : 'AVAILABLE'}</span></div>
+            ${siteSettings.showShortlist ? `<button type="button" class="fav-btn ${isSaved ? 'saved' : ''}" title="Shortlist">${isSaved ? '❤️' : '🤍'}</button>` : ''}
           </div>
           <div class="card-body">
             <h2 class="p-name">${escapeHtml(p.name)}</h2>
@@ -2535,22 +2485,22 @@
               <div class="stat-item"><span class="stat-label">Skin</span><span class="stat-val">${escapeHtml(p.skin || 'Fair')}</span></div>
             </div>
             <div class="card-cta-row">
-              <a class="book-btn" href="${waUrl}" target="_blank" rel="noopener">
-                <svg fill="currentColor" height="13" viewBox="0 0 24 24" width="13"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-                <span>${t.bookNow}</span>
-              </a>
-              <button type="button" class="share-btn" title="Share Profile Link" aria-label="Share">🔗</button>
+              <a class="book-btn" href="https://wa.me/${waDigits}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener"><span>Book Now</span></a>
+              <button type="button" class="share-btn" aria-label="Share">🔗</button>
             </div>
-          </div>
-        `;
-
-        card.querySelector('.photo-box').addEventListener('click', () => openProfileLightbox(p));
+          </div>`;
+        card.querySelector('.photo-box').addEventListener('click', (e) => {
+          if (e.target.closest('.fav-btn')) return;
+          openProfileLightbox(p);
+        });
+        const favBtn = card.querySelector('.fav-btn');
+        if (favBtn) favBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleShortlist(p.id); });
         card.querySelector('.share-btn').addEventListener('click', () => shareProfileLink(p));
         grid.appendChild(card);
       });
     }
 
-    // Reorder & Bulk Status Helpers
+    // Admin Profile Controls
     async function moveProfile(index, direction) {
       const targetIndex = index + direction;
       if (targetIndex < 0 || targetIndex >= profilesCache.length) return;
@@ -2559,34 +2509,25 @@
       try {
         const batch = db.batch();
         reordered.forEach((item, i) => batch.update(db.collection('profiles').doc(item.id), { order: i + 1 }));
-        await batch.commit();
-        showToast('✅ সিরিয়াল আপডেট হয়েছে');
-      } catch (e) { alert('সিরিয়াল বদলানো যায়নি: ' + e.message); }
+        await batch.commit(); showToast('✅ সিরিয়াল আপডেট হয়েছে');
+      } catch (e) { alert('সমস্যা: ' + e.message); }
     }
 
     async function setAllProfilesStatus(nextStatus) {
-      if (!profilesCache.length) return;
-      if (!confirm(`সব (${profilesCache.length}টি) প্রোফাইল কি একসাথে ${nextStatus} করতে চান?`)) return;
+      if (!profilesCache.length || !confirm(`সব প্রোফাইল একসাথে ${nextStatus} করতে চান?`)) return;
       try {
         const batch = db.batch();
         profilesCache.forEach((p) => batch.update(db.collection('profiles').doc(p.id), { status: nextStatus }));
-        await batch.commit();
-        showToast(`✅ সব প্রোফাইল এখন ${nextStatus}`);
-      } catch (e) { alert('আপডেট সমস্যা: ' + e.message); }
+        await batch.commit(); showToast(`✅ সব প্রোফাইল এখন ${nextStatus}`);
+      } catch (e) { alert('সমস্যা: ' + e.message); }
     }
-
     document.getElementById('allAvailBtn').addEventListener('click', () => setAllProfilesStatus('AVAILABLE'));
     document.getElementById('allBusyBtn').addEventListener('click', () => setAllProfilesStatus('BUSY'));
 
-    // Render Admin List
     function renderAdminList() {
       const list = document.getElementById('adminProfilesList');
       document.getElementById('adminProfileCount').textContent = profilesCache.length + ' টি';
-      if (!profilesCache.length) {
-        list.innerHTML = '<div style="font-size:13px; color:#a799ba; text-align:center; padding:12px;">এখনো কোনো প্রোফাইল যোগ করা হয়নি।</div>';
-        return;
-      }
-
+      if (!profilesCache.length) { list.innerHTML = '<div style="font-size:13px; color:#a799ba; text-align:center; padding:12px;">কোনো প্রোফাইল নেই।</div>'; return; }
       list.innerHTML = '';
       profilesCache.forEach((p, idx) => {
         const isBusy = p.status === 'BUSY';
@@ -2606,97 +2547,47 @@
               <button type="button" class="btn-sm btn-move-sm act-down" ${idx === profilesCache.length - 1 ? 'disabled style="opacity:0.35;"' : ''}>⬇️</button>
               <button type="button" class="btn-sm btn-red-sm act-del">🗑️</button>
             </div>
-          </div>
-        `;
-
-        row.querySelector('.act-photo').addEventListener('click', () => {
-          replacingProfileId = p.id;
-          document.getElementById('replacePhotoInput').click();
-        });
-        row.querySelector('.act-status').addEventListener('click', async () => {
-          const nextStatus = isBusy ? 'AVAILABLE' : 'BUSY';
-          try {
-            await db.collection('profiles').doc(p.id).update({ status: nextStatus });
-            showToast(p.name + ' এখন ' + nextStatus);
-          } catch (e) { alert('আপডেট সমস্যা: ' + e.message); }
-        });
+          </div>`;
+        row.querySelector('.act-photo').addEventListener('click', () => { replacingProfileId = p.id; document.getElementById('replacePhotoInput').click(); });
+        row.querySelector('.act-status').addEventListener('click', () => db.collection('profiles').doc(p.id).update({ status: isBusy ? 'AVAILABLE' : 'BUSY' }));
         row.querySelector('.act-share').addEventListener('click', () => shareProfileLink(p));
         row.querySelector('.act-up').addEventListener('click', () => moveProfile(idx, -1));
         row.querySelector('.act-down').addEventListener('click', () => moveProfile(idx, 1));
         row.querySelector('.act-edit').addEventListener('click', async () => {
-          const newName = prompt('নতুন নাম লিখুন:', p.name);
-          if (newName === null) return;
-          const newCode = prompt('কোড নম্বর লিখুন:', p.code);
-          if (newCode === null) return;
-          const newAge = prompt('বয়স (Age):', p.age || '23');
-          if (newAge === null) return;
-          const newHeight = prompt('উচ্চতা (Height):', p.height || '5.4');
-          if (newHeight === null) return;
-          const newSkin = prompt('ত্বক (Skin - যেমন Fair / White):', p.skin || 'Fair');
-          if (newSkin === null) return;
-          try {
-            await db.collection('profiles').doc(p.id).update({
-              name: newName.trim() || p.name,
-              code: newCode.trim() || p.code,
-              age: newAge.trim() || '23',
-              height: newHeight.trim() || '5.4',
-              skin: newSkin.trim() || 'Fair'
-            });
-            showToast('তথ্য আপডেট হয়েছে!');
-          } catch (e) { alert('এডিট সমস্যা: ' + e.message); }
+          const n = prompt('নাম:', p.name); if (n === null) return;
+          const c = prompt('কোড:', p.code); if (c === null) return;
+          const a = prompt('বয়স:', p.age || '23'); if (a === null) return;
+          const h = prompt('উচ্চতা:', p.height || '5.4'); if (h === null) return;
+          const s = prompt('ত্বক:', p.skin || 'Fair'); if (s === null) return;
+          db.collection('profiles').doc(p.id).update({ name: n.trim() || p.name, code: c.trim() || p.code, age: a.trim() || '23', height: h.trim() || '5.4', skin: s.trim() || 'Fair' });
         });
-        row.querySelector('.act-del').addEventListener('click', async () => {
-          if (!confirm(p.name + ' (Code: ' + p.code + ')-কে ডিলিট করতে চান?')) return;
-          try {
-            await db.collection('profiles').doc(p.id).delete();
-            showToast('ডিলিট করা হয়েছে');
-          } catch (e) { alert('ডিলিট সমস্যা: ' + e.message); }
-        });
-
+        row.querySelector('.act-del').addEventListener('click', () => { if (confirm(p.name + '-কে ডিলিট করতে চান?')) db.collection('profiles').doc(p.id).delete(); });
         list.appendChild(row);
       });
     }
 
-    // Listen to Profiles Collection + Deep Link (?code=101) Auto-Open
     db.collection('profiles').orderBy('order', 'asc').onSnapshot((snapshot) => {
       profilesCache = [];
       snapshot.forEach((doc) => profilesCache.push({ id: doc.id, ...doc.data() }));
-      populateBookingDropdowns();
-      renderPublicGrid();
-      renderAdminList();
-
+      populateBookingDropdowns(); renderPublicGrid(); renderAdminList(); updateShortlistBar();
       if (!autoOpenedDeepLink && profilesCache.length) {
         const reqCode = new URLSearchParams(window.location.search).get('code');
         if (reqCode) {
           const found = profilesCache.find((p) => String(p.code || '').toLowerCase() === reqCode.trim().toLowerCase());
-          if (found) {
-            autoOpenedDeepLink = true;
-            openProfileLightbox(found);
-          }
+          if (found) { autoOpenedDeepLink = true; openProfileLightbox(found); }
         }
       }
-    }, (err) => {
-      document.getElementById('publicStateBox').innerHTML =
-        'ডেটা লোড হতে সমস্যা হচ্ছে। অনুগ্রহ করে Firebase Firestore Rules চেক করুন।<br/><small style="color:#f87171;">' + escapeHtml(err.message) + '</small>';
-    });
+    }, () => {});
 
-    // Compress Image via Canvas
     function compressImage(file, maxW = 520, maxH = 700, quality = 0.74) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxW || h > maxH) {
-              const ratio = Math.min(maxW / w, maxH / h);
-              w = Math.round(w * ratio);
-              h = Math.round(h * ratio);
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
+            let w = img.width, h = img.height;
+            if (w > maxW || h > maxH) { const r = Math.min(maxW / w, maxH / h); w = Math.round(w * r); h = Math.round(h * r); }
+            const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
@@ -2708,208 +2599,123 @@
       });
     }
 
-    // Single Photo Replacement
     document.getElementById('replacePhotoInput').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      e.target.value = '';
+      const file = e.target.files[0]; e.target.value = '';
       if (!file || !replacingProfileId) return;
-      try {
-        showToast('ছবি প্রসেস ও আপলোড হচ্ছে...');
-        const base64 = await compressImage(file);
-        await db.collection('profiles').doc(replacingProfileId).update({ photoBase64: base64, updatedAt: Date.now() });
-        showToast('✅ নতুন ছবি লাইভ হয়ে গেছে!');
-      } catch (err) {
-        alert('ছবি আপডেট হয়নি: ' + err.message);
-      } finally {
-        replacingProfileId = null;
-      }
+      try { const base64 = await compressImage(file); await db.collection('profiles').doc(replacingProfileId).update({ photoBase64: base64, updatedAt: Date.now() }); showToast('✅ নতুন ছবি আপডেট হয়েছে!'); }
+      catch (err) { alert('আপডেট হয়নি: ' + err.message); }
+      finally { replacingProfileId = null; }
     });
 
-    // Bulk Upload
     document.getElementById('bulkUploadBtn').addEventListener('click', () => document.getElementById('bulkFileInput').click());
     document.getElementById('bulkFileInput').addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []);
-      e.target.value = '';
+      const files = Array.from(e.target.files || []); e.target.value = '';
       if (!files.length) return;
-
-      const prog = document.getElementById('bulkProgress');
-      prog.style.display = 'block';
+      const prog = document.getElementById('bulkProgress'); prog.style.display = 'block';
       let startCode = 101 + profilesCache.length;
       let startOrder = profilesCache.length ? Math.max(...profilesCache.map((p) => Number(p.order) || 0)) + 1 : 1;
-      let uploaded = 0;
-
       for (let i = 0; i < files.length; i++) {
-        prog.textContent = `আপলোড হচ্ছে: ${i + 1} / ${files.length} টি ছবি...`;
+        prog.textContent = `আপলোড হচ্ছে: ${i + 1} / ${files.length}...`;
         try {
           const base64 = await compressImage(files[i]);
           const codeStr = String(startCode + i);
-          await db.collection('profiles').add({
-            name: 'VIP ' + codeStr, code: codeStr, age: '23', height: '5.4', skin: 'Fair',
-            status: 'AVAILABLE', photoBase64: base64, order: startOrder + i, createdAt: Date.now()
-          });
-          uploaded++;
-        } catch (err) {
-          alert('আপলোড আটকে গেছে (' + err.message + ')। Firestore Rules চেক করুন।');
-          break;
-        }
+          await db.collection('profiles').add({ name: 'VIP ' + codeStr, code: codeStr, age: '23', height: '5.4', skin: 'Fair', status: 'AVAILABLE', photoBase64: base64, order: startOrder + i, createdAt: Date.now() });
+        } catch (err) { alert('আপলোড আটকে গেছে: ' + err.message); break; }
       }
-      prog.style.display = 'none';
-      if (uploaded > 0) showToast(`✅ ${uploaded} টি ছবি সফলভাবে লাইভ হয়েছে!`);
+      prog.style.display = 'none'; showToast('✅ ছবি আপলোড সম্পন্ন!');
     });
 
-    // Single Profile Add
     document.getElementById('addSingleBtn').addEventListener('click', async () => {
       const name = document.getElementById('newName').value.trim();
-      const code = document.getElementById('newCode').value.trim() || String(101 + profilesCache.length);
-      const age = document.getElementById('newAge').value.trim() || '23';
-      const height = document.getElementById('newHeight').value.trim() || '5.4';
-      const skin = document.getElementById('newSkin').value.trim() || 'Fair';
       const file = document.getElementById('newPhotoInput').files[0];
-
-      if (!name) { alert('অনুগ্রহ করে নাম লিখুন'); return; }
-      if (!file) { alert('অনুগ্রহ করে একটি ছবি সিলেক্ট করুন'); return; }
-
-      const btn = document.getElementById('addSingleBtn');
-      btn.disabled = true;
-      btn.textContent = 'আপলোড হচ্ছে...';
+      if (!name || !file) { alert('নাম এবং ছবি দুটিই দিন'); return; }
+      const btn = document.getElementById('addSingleBtn'); btn.disabled = true; btn.textContent = 'আপলোড হচ্ছে...';
       try {
         const base64 = await compressImage(file);
         const nextOrder = profilesCache.length ? Math.max(...profilesCache.map((p) => Number(p.order) || 0)) + 1 : 1;
         await db.collection('profiles').add({
-          name, code, age, height, skin, status: 'AVAILABLE', photoBase64: base64, order: nextOrder, createdAt: Date.now()
+          name, code: document.getElementById('newCode').value.trim() || String(101 + profilesCache.length),
+          age: document.getElementById('newAge').value.trim() || '23', height: document.getElementById('newHeight').value.trim() || '5.4',
+          skin: document.getElementById('newSkin').value.trim() || 'Fair', status: 'AVAILABLE', photoBase64: base64, order: nextOrder, createdAt: Date.now()
         });
-        document.getElementById('newName').value = '';
-        document.getElementById('newCode').value = '';
-        document.getElementById('newPhotoInput').value = '';
+        document.getElementById('newName').value = ''; document.getElementById('newCode').value = ''; document.getElementById('newPhotoInput').value = '';
         showToast('✅ ' + name + ' যোগ করা হয়েছে!');
-      } catch (err) {
-        alert('সেভ হয়নি: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'সেভ ও পাবলিশ করুন';
-      }
+      } catch (err) { alert('সেভ হয়নি: ' + err.message); }
+      finally { btn.disabled = false; btn.textContent = 'সেভ ও পাবলিশ করুন'; }
     });
 
-    // Save Site Settings
     document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
-      const spaName = document.getElementById('setSpaName').value.trim() || 'রিয়েল সার্ভিস গুলশান স্পা';
-      const topNotice = document.getElementById('setTopNotice').value.trim();
-      const openHours = document.getElementById('setOpenHours').value.trim() || 'প্রতিদিন সকাল ১১টা – রাত ১১টা';
-      const openHourNum = Number(document.getElementById('setOpenHourNum').value);
-      const closeHourNum = Number(document.getElementById('setCloseHourNum').value);
-      const offerText = document.getElementById('setOfferText').value.trim();
-      const tgUrl = document.getElementById('setTgUrl').value.trim() || 'https://t.me/dailyservicereview';
-      const waNum = document.getElementById('setWaNum').value.trim() || '01882168654';
-      const metaPixelId = document.getElementById('setPixelId').value.trim();
-
       try {
         await db.collection('settings').doc('general').set({
-          spaName, topNotice, openHours,
-          openHourNum: isNaN(openHourNum) ? 11 : openHourNum,
-          closeHourNum: isNaN(closeHourNum) ? 23 : closeHourNum,
-          offerText, tgUrl, waNum, metaPixelId
+          spaName: document.getElementById('setSpaName').value.trim() || 'রিয়েল সার্ভিস গুলশান স্পা',
+          topNotice: document.getElementById('setTopNotice').value.trim(),
+          openHours: document.getElementById('setOpenHours').value.trim() || 'প্রতিদিন সকাল ১১টা – রাত ১১টা',
+          openHourNum: Number(document.getElementById('setOpenHourNum').value) || 11,
+          closeHourNum: Number(document.getElementById('setCloseHourNum').value) || 23,
+          offerText: document.getElementById('setOfferText').value.trim(),
+          tgUrl: document.getElementById('setTgUrl').value.trim() || 'https://t.me/dailyservicereview',
+          waNum: document.getElementById('setWaNum').value.trim() || '01882168654',
+          metaPixelId: document.getElementById('setPixelId').value.trim()
         }, { merge: true });
         showToast('✅ সাইট সেটিংস আপডেট হয়েছে!');
-      } catch (err) {
-        alert('সেটিংস সেভ হয়নি: ' + err.message);
-      }
+      } catch (err) { alert('সেভ হয়নি: ' + err.message); }
     });
 
-    // Admin Secret Trigger (5 taps on logo or #admin)
-    let tapCount = 0;
-    let tapTimer = null;
+    // Admin Trigger & Auth
+    let tapCount = 0, tapTimer = null;
     document.getElementById('brandTapArea').addEventListener('click', () => {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 2200);
-      if (tapCount >= 5) {
-        tapCount = 0;
-        document.body.classList.remove('privacy-blurred');
-        document.getElementById('adminModal').classList.add('open');
-      }
+      tapCount++; clearTimeout(tapTimer); tapTimer = setTimeout(() => { tapCount = 0; }, 2200);
+      if (tapCount >= 5) { tapCount = 0; document.body.classList.remove('privacy-blurred'); document.getElementById('adminModal').classList.add('open'); }
     });
-
     if (window.location.hash === '#admin') document.getElementById('adminModal').classList.add('open');
     document.getElementById('adminClose').addEventListener('click', () => document.getElementById('adminModal').classList.remove('open'));
 
-    // Firebase Auth Login / Logout
     let analyticsStarted = false;
     auth.onAuthStateChanged((user) => {
       if (user) {
         document.getElementById('adminLoginView').style.display = 'none';
         document.getElementById('adminDashView').style.display = 'block';
-        if (!analyticsStarted) {
-          analyticsStarted = true;
-          listenAdminAnalytics();
-        }
+        if (!analyticsStarted) { analyticsStarted = true; listenAdminAnalytics(); }
+        listenAdminCustomers();
+        listenAdminCallbacks();
       } else {
         document.getElementById('adminLoginView').style.display = 'block';
         document.getElementById('adminDashView').style.display = 'none';
+        if (crmUnsubscribe) { crmUnsubscribe(); crmUnsubscribe = null; }
+        if (cbUnsubscribe) { cbUnsubscribe(); cbUnsubscribe = null; }
+        customersCache = []; callbacksCache = [];
       }
     });
 
     document.getElementById('loginSubmitBtn').addEventListener('click', async () => {
       const email = document.getElementById('loginEmail').value.trim();
       const pass = document.getElementById('loginPass').value;
-      const errBox = document.getElementById('loginError');
-      errBox.style.display = 'none';
-      if (!email || !pass) { errBox.textContent = 'ইমেইল এবং পাসওয়ার্ড দিন।'; errBox.style.display = 'block'; return; }
-
-      const btn = document.getElementById('loginSubmitBtn');
-      btn.disabled = true;
-      btn.textContent = 'লগইন হচ্ছে...';
-      try {
-        await auth.signInWithEmailAndPassword(email, pass);
-        showToast('✅ অ্যাডমিন লগইন সফল!');
-      } catch (err) {
-        errBox.textContent = 'লগইন ব্যর্থ: ' + err.message;
-        errBox.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'লগইন করুন';
-      }
+      const errBox = document.getElementById('loginError'); errBox.style.display = 'none';
+      if (!email || !pass) { errBox.textContent = 'ইমেইল ও পাসওয়ার্ড দিন।'; errBox.style.display = 'block'; return; }
+      const btn = document.getElementById('loginSubmitBtn'); btn.disabled = true; btn.textContent = 'লগইন হচ্ছে...';
+      try { await auth.signInWithEmailAndPassword(email, pass); showToast('✅ অ্যাডমিন লগইন সফল!'); }
+      catch (err) { errBox.textContent = 'লগইন ব্যর্থ: ' + err.message; errBox.style.display = 'block'; }
+      finally { btn.disabled = false; btn.textContent = 'লগইন করুন'; }
     });
 
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      auth.signOut();
-      showToast('লগআউট করা হয়েছে');
-    });
+    document.getElementById('logoutBtn').addEventListener('click', () => { auth.signOut(); showToast('লগআউট করা হয়েছে'); });
 
-    // Visitor Menu & Lightbox Close Handlers
+    // Menu, Lightbox & Privacy Protection
     const menuToggle = document.getElementById('menuToggle');
     const navDrawer = document.getElementById('navDrawer');
     menuToggle.addEventListener('click', (e) => { e.stopPropagation(); navDrawer.classList.toggle('open'); });
-    document.addEventListener('click', (e) => {
-      if (!navDrawer.contains(e.target) && e.target !== menuToggle) navDrawer.classList.remove('open');
-    });
-
+    document.addEventListener('click', (e) => { if (!navDrawer.contains(e.target) && e.target !== menuToggle) navDrawer.classList.remove('open'); });
     document.getElementById('lbClose').addEventListener('click', () => document.getElementById('lbModal').classList.remove('open'));
-    document.getElementById('lbModal').addEventListener('click', (e) => {
-      if (e.target.id === 'lbModal') document.getElementById('lbModal').classList.remove('open');
-    });
+    document.getElementById('lbModal').addEventListener('click', (e) => { if (e.target.id === 'lbModal') document.getElementById('lbModal').classList.remove('open'); });
 
-    // Privacy Auto-Blur & Shortcut Protection
-    function enablePrivacyBlur() {
-      if (document.getElementById('adminModal').classList.contains('open')) return;
-      document.body.classList.add('privacy-blurred');
-    }
+    function enablePrivacyBlur() { if (!document.getElementById('adminModal').classList.contains('open')) document.body.classList.add('privacy-blurred'); }
     function disablePrivacyBlur() { document.body.classList.remove('privacy-blurred'); }
-
-    window.addEventListener('blur', enablePrivacyBlur);
-    window.addEventListener('focus', disablePrivacyBlur);
+    window.addEventListener('blur', enablePrivacyBlur); window.addEventListener('focus', disablePrivacyBlur);
     document.addEventListener('visibilitychange', () => { if (document.hidden) enablePrivacyBlur(); else disablePrivacyBlur(); });
     document.addEventListener('touchstart', disablePrivacyBlur, { passive: true });
     document.addEventListener('click', disablePrivacyBlur);
-
-    document.addEventListener('keyup', (e) => {
-      if (e.key === 'PrintScreen') {
-        enablePrivacyBlur();
-        setTimeout(disablePrivacyBlur, 1800);
-      }
-    });
-    document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && ['s', 'u', 'p'].includes(e.key.toLowerCase())) e.preventDefault();
-    });
+    document.addEventListener('keyup', (e) => { if (e.key === 'PrintScreen') { enablePrivacyBlur(); setTimeout(disablePrivacyBlur, 1800); } });
+    document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && ['s', 'u', 'p'].includes(e.key.toLowerCase())) e.preventDefault(); });
   </script>
 </body>
 </html>
