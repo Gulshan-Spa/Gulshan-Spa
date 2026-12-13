@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0c0514" />
   <title>রিয়েল সার্ভিস গুলশান স্পা - VIP Collection</title>
+  <meta name="description" content="গুলশান-২, ঢাকায় নিরাপদ ও নিরিবিলি পরিবেশে প্রিমিয়াম রিলাক্সেশন স্পা সার্ভিস। আজকের লাইভ কালেকশন ও প্যাকেজ দেখুন।" />
+
+  <!-- Open Graph (WhatsApp & Facebook Link Preview) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gulshan-spa.github.io/Gulshan-Spa/" />
+  <meta property="og:title" content="রিয়েল সার্ভিস গুলশান স্পা • Gulshan-2 VIP Collection" />
+  <meta property="og:description" content="নিরাপদ ও প্রাইভেট এসি রুমে প্রিমিয়াম স্পা সার্ভিস। আজকের অ্যাভেইলেবল কালেকশন ও প্যাকেজ দেখতে ভিজিট করুন।" />
+  <meta property="og:image" content="https://gulshan-spa.github.io/Gulshan-Spa/og-poster.jpg" />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c0d2e'/%3E%3Cpath fill='%23d8b4fe' d='M32 10L10 26l22 28 22-28-22-16zm0 6l14 10H18l14-10zm-14 14h28L32 48 18 30z'/%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -21,6 +33,7 @@
       padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
+    html { scroll-behavior: smooth; }
     body {
       background: #0c0514;
       color: #ffffff;
@@ -58,7 +71,7 @@
       border: 1px solid rgba(168, 85, 247, 0.38);
       border-radius: 50px;
       padding: 10px 14px 10px 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
     }
     .brand-box {
@@ -120,7 +133,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
       font-size: 15px;
       font-weight: 600;
@@ -129,32 +142,60 @@
     }
     .nav-link:hover { background: rgba(168, 85, 247, 0.18); }
 
+    /* Trust / Quick Info Bar */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 640px) {
+      .trust-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    }
+    .trust-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #170b24;
+      border: 1px solid rgba(168, 85, 247, 0.26);
+      border-radius: 14px;
+      padding: 10px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e9d5ff;
+      line-height: 1.3;
+    }
+    .trust-ico {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
     /* Telegram Promo Banner */
     .tg-banner {
       background: linear-gradient(160deg, #1e2430 0%, #151924 100%);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 22px;
-      padding: 26px 18px;
+      padding: 24px 18px;
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
     .tg-icon-wrap {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       background: rgba(42, 171, 238, 0.15);
       border: 1px solid rgba(42, 171, 238, 0.38);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
     }
     .tg-banner h2 {
-      font-size: 23px;
+      font-size: 21px;
       line-height: 1.35;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: #ffffff;
     }
     .tg-banner h2 span { color: #d8b4fe; }
@@ -163,7 +204,7 @@
       line-height: 1.6;
       color: #b4b9c8;
       max-width: 430px;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
     }
     .tg-btn {
       display: inline-flex;
@@ -172,9 +213,9 @@
       gap: 10px;
       background: linear-gradient(90deg, #9333ea 0%, #6d28d9 100%);
       color: #ffffff;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
-      padding: 13px 28px;
+      padding: 12px 26px;
       border-radius: 50px;
       box-shadow: 0 6px 20px rgba(147, 51, 234, 0.45);
       transition: transform 0.15s;
@@ -209,7 +250,7 @@
       font-size: 12px;
       font-weight: 700;
       color: #150826;
-      background: linear-gradient(90deg, #e9d5ff, #c084fc);
+      background: linear-gradient(90deg, #f3e8ff, #c084fc);
       padding: 4px 11px;
       border-radius: 20px;
     }
@@ -231,15 +272,24 @@
       border-radius: 12px;
       padding: 10px 12px;
     }
+    .pkg-meta { min-width: 0; flex: 1; }
     .pkg-name {
       font-size: 14px;
       font-weight: 700;
       color: #ffffff;
+      line-height: 1.35;
     }
     .pkg-dur {
       font-size: 12px;
       color: #b7a6cf;
       margin-top: 2px;
+    }
+    .pkg-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
     }
     .pkg-price {
       font-size: 14px;
@@ -247,17 +297,32 @@
       color: #d8b4fe;
       white-space: nowrap;
     }
+    .pkg-book-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(147, 51, 234, 0.25);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      color: #f3e8ff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      transition: background 0.15s;
+    }
+    .pkg-book-btn:active { transform: scale(0.95); }
 
-    /* Section Heading */
+    /* Section Heading & Filter Tabs */
     .sec-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-left: 10px;
       border-left: 4px solid #a855f7;
+      gap: 8px;
     }
-    .sec-head h1 {
+    .sec-head h1, .sec-head h2 {
       font-size: 20px;
       font-weight: 700;
       font-family: 'Poppins', 'Hind Siliguri', sans-serif;
@@ -271,6 +336,30 @@
       border: 1px solid rgba(168, 85, 247, 0.3);
       padding: 4px 10px;
       border-radius: 20px;
+      white-space: nowrap;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: #170b24;
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      color: #cbbfe0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn.active {
+      background: linear-gradient(90deg, #9333ea 0%, #6d28d9 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(147, 51, 234, 0.35);
     }
 
     /* Profile Grid */
@@ -499,6 +588,82 @@
     }
     .book-btn:active { transform: scale(0.97); }
 
+    /* Reviews & FAQ Sections */
+    .info-section {
+      margin-top: 26px;
+    }
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .review-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .review-card {
+      background: #170b24;
+      border: 1px solid rgba(168, 85, 247, 0.24);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .review-stars {
+      color: #facc15;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .review-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #dfd4f2;
+      margin-bottom: 8px;
+    }
+    .review-author {
+      font-size: 12px;
+      font-weight: 700;
+      color: #c084fc;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 8px;
+    }
+    .faq-item {
+      background: #170b24;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      padding: 13px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f5ebff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-size: 18px;
+      color: #c084fc;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-ans {
+      padding: 0 15px 13px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #c4b5d9;
+      border-top: 1px solid rgba(168, 85, 247, 0.14);
+      padding-top: 10px;
+    }
+
     /* Loading & Empty States */
     .state-box {
       background: #170b24;
@@ -701,7 +866,7 @@
     .btn-sm {
       border: none;
       border-radius: 8px;
-      padding: 7px 10px;
+      padding: 7px 9px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -709,6 +874,7 @@
     }
     .btn-purple-sm { background: #7e22ce; }
     .btn-edit-sm { background: #3b215e; }
+    .btn-move-sm { background: #2c1747; border: 1px solid rgba(168, 85, 247, 0.35); }
     .btn-status-avail { background: #15803d; }
     .btn-status-busy { background: #c2410c; }
     .btn-red-sm { background: #b91c1c; }
@@ -720,6 +886,13 @@
       padding: 6px 10px;
       font-size: 12px;
       cursor: pointer;
+    }
+
+    .bulk-status-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .admin-card-section {
@@ -826,10 +999,11 @@
       margin-top: 28px;
       font-size: 12px;
       color: #7c6b96;
+      line-height: 1.6;
     }
   </style>
 </head>
-<body oncontextmenu="return false;" ondragstart="return false;">
+<body id="top" oncontextmenu="return false;" ondragstart="return false;">
   <div class="privacy-notice">🔒 Protected Content • রিয়েল সার্ভিস গুলশান স্পা</div>
 
   <div class="spa-wrap">
@@ -852,16 +1026,26 @@
 
     <!-- Visitor Menu -->
     <nav class="nav-drawer" id="navDrawer">
-      <a class="nav-link" href="#top" onclick="document.getElementById('navDrawer').classList.remove('open')">🏠 আজকের কালেকশন</a>
+      <a class="nav-link" href="#collectionSection" onclick="document.getElementById('navDrawer').classList.remove('open')">🏠 আজকের কালেকশন</a>
+      <a class="nav-link" href="#packagesSection" onclick="document.getElementById('navDrawer').classList.remove('open')">💎 প্যাকেজ ও মূল্য তালিকা</a>
+      <a class="nav-link" href="#faqSection" onclick="document.getElementById('navDrawer').classList.remove('open')">❓ সচরাচর জিজ্ঞাসা (FAQ)</a>
       <a class="nav-link" id="navTgLink" href="https://t.me/dailyservicereview" rel="noopener" target="_blank">✈️ টেলিগ্রাম চ্যানেল জয়েন করুন</a>
-      <a class="nav-link" id="navWaLink" href="https://wa.me/8801882168654?text=Hello%2C%20I%20want%20to%20book%20a%20spa%20service." rel="noopener" target="_blank">💬 হোয়াটসঅ্যাপে বুকিং (01882-168654)</a>
+      <a class="nav-link wa-track-link" id="navWaLink" href="https://wa.me/8801882168654?text=Hello%2C%20I%20want%20to%20book%20a%20spa%20service." rel="noopener" target="_blank">💬 হোয়াটসঅ্যাপে বুকিং (01882-168654)</a>
       <a class="nav-link" id="navCallLink" href="tel:01882168654">📞 সরাসরি কল করুন: 01882-168654</a>
     </nav>
+
+    <!-- Quick Trust Bar -->
+    <section class="trust-grid" aria-label="Highlights">
+      <div class="trust-pill"><span class="trust-ico">🔒</span><span>নিরাপদ ও প্রাইভেট এসি রুম</span></div>
+      <div class="trust-pill"><span class="trust-ico">📍</span><span>গুলশান-২ প্রাইম লোকেশন</span></div>
+      <div class="trust-pill"><span class="trust-ico">✨</span><span>অভিজ্ঞ ও যত্নশীল থেরাপিস্ট</span></div>
+      <div class="trust-pill"><span class="trust-ico">🕒</span><span>প্রতিদিন দ্রুত বুকিং সুবিধা</span></div>
+    </section>
 
     <!-- Telegram Promo Banner -->
     <section class="tg-banner">
       <div class="tg-icon-wrap">
-        <svg fill="#2aabee" height="32" viewBox="0 0 24 24" width="32">
+        <svg fill="#2aabee" height="30" viewBox="0 0 24 24" width="30">
           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.01.06.03.24.01.38z"/>
         </svg>
       </div>
@@ -879,23 +1063,82 @@
     <section class="pkg-card" id="packagesSection">
       <div class="pkg-top">
         <h2 class="pkg-title">💎 প্যাকেজ ও মূল্য তালিকা</h2>
-        <span class="pkg-offer">আজকের বুকিংয়ে ১০% ডিসকাউন্ট</span>
+        <span class="pkg-offer" id="offerBadgeEl">আজকের বুকিংয়ে ১০% ডিসকাউন্ট</span>
       </div>
       <div class="pkg-grid" id="publicPackageList"></div>
     </section>
 
     <!-- Collection Section -->
-    <div class="sec-head">
-      <h1>Book Today Collection</h1>
-      <span class="sec-count" id="totalCount">Loading...</span>
-    </div>
+    <section id="collectionSection">
+      <div class="sec-head">
+        <h1>Book Today Collection</h1>
+        <span class="sec-count" id="totalCount">Loading...</span>
+      </div>
 
-    <div id="publicStateBox" class="state-box">
-      <div class="spinner"></div>
-      আজকের কালেকশন লোড হচ্ছে...
-    </div>
+      <!-- Filter Tabs -->
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" id="filterAllBtn">সব কালেকশন</button>
+        <button type="button" class="filter-btn" id="filterAvailBtn">🟢 শুধু Available</button>
+      </div>
 
-    <div class="cards-grid" id="cardsGrid" style="display:none;"></div>
+      <div id="publicStateBox" class="state-box">
+        <div class="spinner"></div>
+        আজকের কালেকশন লোড হচ্ছে...
+      </div>
+
+      <div class="cards-grid" id="cardsGrid" style="display:none;"></div>
+    </section>
+
+    <!-- Client Reviews -->
+    <section class="info-section" id="reviewsSection">
+      <div class="sec-head">
+        <h2>ক্লায়েন্টদের অভিজ্ঞতা</h2>
+        <span class="sec-count">★ 4.9 Rated</span>
+      </div>
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">গুলশান-২ এর ভেতরে এত পরিচ্ছন্ন ও নিরিবিলি পরিবেশ সত্যিই ভালো লেগেছে। টাইমমতো সেশন শুরু হয়েছে এবং ব্যবহার খুব ভদ্র ছিল।</p>
+          <div class="review-author">— তানভীর আহমেদ, বনানী</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">অফিসের স্ট্রেস কমানোর জন্য অ্যারোমা অয়েল ও ফুল বডি সেশন নিয়েছি। রুমের প্রাইভেসি আর সার্ভিস কোয়ালিটি দুটোই চমৎকার।</p>
+          <div class="review-author">— রাশেদ করিম, গুলশান</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">ওয়েবসাইটে দেখে WhatsApp-এ বুক করে গিয়েছিলাম। কোনো ঝামেলা ছাড়াই ঠিক যেমন বলা হয়েছিল তেমন সার্ভিস পেয়েছি।</p>
+          <div class="review-author">— ইমরান হোসেন, উত্তরা</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="info-section" id="faqSection">
+      <div class="sec-head">
+        <h2>সচরাচর জিজ্ঞাসা (FAQ)</h2>
+        <span class="sec-count">তথ্য ও নিয়ম</span>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>হোম সার্ভিস বা হোটেল সার্ভিস কি পাওয়া যায়?</summary>
+          <div class="faq-ans">না, নিরাপত্তার ও নিরিবিলি পরিবেশের স্বার্থে আমাদের সব সার্ভিস শুধুমাত্র গুলশান-২ এর নিজস্ব ও প্রাইভেট স্পা অফিসে দেওয়া হয়।</div>
+        </details>
+        <details class="faq-item">
+          <summary>আসার আগে কীভাবে বুকিং কনফার্ম করব?</summary>
+          <div class="faq-ans">ওপরের কালেকশন থেকে পছন্দের কোড অথবা প্যাকেজের <b>Book Now</b> বাটনে চাপলেই সরাসরি WhatsApp ওপেন হবে। সেখানে আপনার আসার সময় জানালেই স্লট রেডি রাখা হবে।</div>
+        </details>
+        <details class="faq-item">
+          <summary>পরিবেশ ও প্রাইভেসি কেমন?</summary>
+          <div class="faq-ans">আমাদের প্রতিটি রুম পরিচ্ছন্ন, সম্পূর্ণ প্রাইভেট এবং এসি যুক্ত। ক্লায়েন্টের ব্যক্তিগত গোপনীয়তা ও স্বাচ্ছন্দ্যকে সর্বোচ্চ গুরুত্ব দেওয়া হয়।</div>
+        </details>
+        <details class="faq-item">
+          <summary>পেমেন্ট করার নিয়ম কী?</summary>
+          <div class="faq-ans">আপনি সরাসরি গুলশান-২ অফিসে এসে সেশন নেওয়ার সময় ক্যাশ বা মোবাইল ব্যাংকিংয়ের মাধ্যমে পেমেন্ট করতে পারবেন।</div>
+        </details>
+      </div>
+    </section>
 
     <footer class="spa-footer" id="footerText">
       © রিয়েল সার্ভিস গুলশান স্পা • Gulshan-2, Dhaka • বুকিং: 01882-168654
@@ -913,7 +1156,7 @@
       <div class="lb-footer">
         <div class="lb-title" id="lbTitle">Name</div>
         <div class="lb-sub" id="lbSub">Code: 101</div>
-        <a class="lb-wa" href="#" id="lbWa" rel="noopener" target="_blank">
+        <a class="lb-wa wa-track-link" href="#" id="lbWa" rel="noopener" target="_blank">
           WhatsApp-এ বুক করুন
         </a>
       </div>
@@ -931,7 +1174,7 @@
         <!-- Login View -->
         <div id="adminLoginView">
           <p style="font-size:13px; color:#c4b5fd; margin-bottom:14px; line-height:1.55;">
-            Firebase Authentication-এ তৈরি করা আপনার ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন। লগইন করার পর আপনি যেকোনো ছবি বদলালে সবার লিংকে সাথে সাথে আপডেট হবে।
+            Firebase Authentication-এ তৈরি করা আপনার ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন। লগইন করার পর আপনি যেকোনো ছবি বা প্যাকেজ বদলালে সবার লিংকে সাথে সাথে আপডেট হবে।
           </p>
           <div class="form-group">
             <label class="form-label">অ্যাডমিন ইমেইল</label>
@@ -1008,6 +1251,10 @@
               <span>📋 আজকের প্রোফাইল তালিকা</span>
               <span id="adminProfileCount" style="font-size:12px; color:#d8b4fe;">0 টি</span>
             </div>
+            <div class="bulk-status-row">
+              <button type="button" id="allAvailBtn" class="btn-sm btn-status-avail">🟢 সব AVAILABLE</button>
+              <button type="button" id="allBusyBtn" class="btn-sm btn-status-busy">🟠 সব BUSY</button>
+            </div>
             <input type="file" id="replacePhotoInput" accept="image/*" style="display:none;" />
             <div id="adminProfilesList"></div>
           </div>
@@ -1027,10 +1274,14 @@
 
           <!-- Site Settings -->
           <div class="admin-card-section">
-            <div class="admin-sec-title"><span>⚙️ সাইট সেটিংস (নাম ও লিংক)</span></div>
+            <div class="admin-sec-title"><span>⚙️ সাইট সেটিংস (নাম, অফার, লিংক ও পিক্সেল)</span></div>
             <div class="form-group">
               <label class="form-label">স্পা-এর নাম</label>
               <input type="text" id="setSpaName" class="form-input" value="রিয়েল সার্ভিস গুলশান স্পা" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">অফার ব্যাজ লেখা (ফাঁকা রাখলে ব্যাজ লুকানো থাকবে)</label>
+              <input type="text" id="setOfferText" class="form-input" value="আজকের বুকিংয়ে ১০% ডিসকাউন্ট" placeholder="যেমন: আজকের বুকিংয়ে ১০% ডিসকাউন্ট" />
             </div>
             <div class="form-group">
               <label class="form-label">টেলিগ্রাম চ্যানেল লিংক</label>
@@ -1040,6 +1291,10 @@
               <label class="form-label">হোয়াটসঅ্যাপ নম্বর (৮৮ সহ বা ছাড়া)</label>
               <input type="text" id="setWaNum" class="form-input" value="01882168654" />
             </div>
+            <div class="form-group">
+              <label class="form-label">Meta Pixel ID (ঐচ্ছিক — অ্যাড ট্র্যাকিংয়ের জন্য)</label>
+              <input type="text" id="setPixelId" class="form-input" placeholder="যেমন: 123456789012345" />
+            </div>
             <button type="button" id="saveSettingsBtn" class="btn-primary">সেটিংস আপডেট করুন</button>
           </div>
         </div>
@@ -1048,7 +1303,7 @@
   </div>
 
   <!-- Floating WhatsApp Button -->
-  <a aria-label="WhatsApp Booking" class="wa-float" id="waFloatBtn" href="https://wa.me/8801882168654?text=Hello%2C%20I%20want%20to%20book%20a%20spa%20service%20at%20Real%20Service%20Gulshan%20Spa." rel="noopener" target="_blank">
+  <a aria-label="WhatsApp Booking" class="wa-float wa-track-link" id="waFloatBtn" href="https://wa.me/8801882168654?text=Hello%2C%20I%20want%20to%20book%20a%20spa%20service%20at%20Real%20Service%20Gulshan%20Spa." rel="noopener" target="_blank">
     <svg fill="currentColor" height="32" viewBox="0 0 24 24" width="32">
       <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.484-5.266-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.312.625-.391.828-.391.203 0 .422.016.609.016.203 0 .469-.078.734.562.266.656.922 2.25 1 2.406.078.156.125.344.031.547-.094.203-.156.344-.312.516-.156.172-.328.391-.469.516-.156.156-.328.328-.141.641.188.312.828 1.375 1.781 2.219 1.234 1.094 2.266 1.438 2.578 1.594.312.156.5.125.688-.078.188-.203.797-.922 1.016-1.234.219-.312.422-.266.719-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.812-.172 1.516z"/>
     </svg>
@@ -1074,9 +1329,10 @@
     // Default Site Config
     let siteSettings = {
       spaName: "রিয়েল সার্ভিস গুলশান স্পা",
+      offerText: "আজকের বুকিংয়ে ১০% ডিসকাউন্ট",
       tgUrl: "https://t.me/dailyservicereview",
       waNum: "8801882168654",
-      waDisplay: "01882-168654"
+      metaPixelId: ""
     };
 
     // Default 10 Packages
@@ -1095,7 +1351,58 @@
 
     let packagesCache = defaultPackages.map((item) => ({ ...item }));
     let profilesCache = [];
+    let currentFilter = 'ALL'; // 'ALL' or 'AVAILABLE'
     let replacingProfileId = null;
+    let loadedPixelId = '';
+
+    // Dynamic Meta Pixel Loader
+    function initMetaPixel(rawId) {
+      const cleanId = String(rawId || '').replace(/\D/g, '');
+      if (!cleanId || cleanId === loadedPixelId) return;
+      loadedPixelId = cleanId;
+      if (!window.fbq) {
+        (function(f,b,e,v,n,t,s){
+          if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+          n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+          s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+        })(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      }
+      window.fbq('init', cleanId);
+      window.fbq('track', 'PageView');
+    }
+
+    // Track WhatsApp Booking Clicks with Meta Pixel
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('.book-btn, .pkg-book-btn, .wa-track-link');
+      if (link && typeof window.fbq === 'function') {
+        window.fbq('track', 'Contact');
+      }
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function normalizeWa(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (digits.startsWith('01')) digits = '88' + digits;
+      if (!digits) digits = '8801882168654';
+      return digits;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function normalizePackages(rawList) {
       const out = [];
@@ -1118,17 +1425,23 @@
         box.innerHTML = '<div class="pkg-row"><span class="pkg-name">বিস্তারিত প্যাকেজ জানতে WhatsApp-এ মেসেজ দিন।</span></div>';
         return;
       }
+      const waDigits = normalizeWa(siteSettings.waNum);
       box.innerHTML = visible
-        .map(
-          (p) => `
-          <div class="pkg-row">
-            <div>
-              <div class="pkg-name">${escapeHtml(p.name)}</div>
-              ${p.duration.trim() ? `<div class="pkg-dur">${escapeHtml(p.duration)}</div>` : ''}
-            </div>
-            <div class="pkg-price">${escapeHtml(p.price)}</div>
-          </div>`
-        )
+        .map((p) => {
+          const msg = 'আসসালামু আলাইকুম, আমি ' + siteSettings.spaName + '-এর "' + p.name + '"' + (p.price ? ' (' + p.price + ')' : '') + ' প্যাকেজটি বুক করতে চাই।';
+          const waHref = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(msg);
+          return `
+            <div class="pkg-row">
+              <div class="pkg-meta">
+                <div class="pkg-name">${escapeHtml(p.name)}</div>
+                ${p.duration.trim() ? `<div class="pkg-dur">${escapeHtml(p.duration)}</div>` : ''}
+              </div>
+              <div class="pkg-right">
+                <div class="pkg-price">${escapeHtml(p.price)}</div>
+                <a class="pkg-book-btn" href="${waHref}" target="_blank" rel="noopener">Book ↗</a>
+              </div>
+            </div>`;
+        })
         .join('');
     }
 
@@ -1216,21 +1529,6 @@
       }
     });
 
-    function showToast(msg) {
-      const t = document.getElementById('toastMsg');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
-    }
-
-    function normalizeWa(raw) {
-      let digits = String(raw || '').replace(/\D/g, '');
-      if (digits.startsWith('01')) digits = '88' + digits;
-      if (!digits) digits = '8801882168654';
-      return digits;
-    }
-
     function getWatermarkHtml() {
       const waDigits = normalizeWa(siteSettings.waNum);
       const localNum = waDigits.startsWith('880') ? waDigits.slice(2) : waDigits;
@@ -1251,6 +1549,14 @@
       document.getElementById('bannerTgBtn').href = siteSettings.tgUrl;
       document.getElementById('navTgLink').href = siteSettings.tgUrl;
 
+      const offerBadge = document.getElementById('offerBadgeEl');
+      if (siteSettings.offerText && siteSettings.offerText.trim()) {
+        offerBadge.textContent = siteSettings.offerText.trim();
+        offerBadge.style.display = 'inline-block';
+      } else {
+        offerBadge.style.display = 'none';
+      }
+
       const defaultMsg = encodeURIComponent('আসসালামু আলাইকুম, আমি ' + siteSettings.spaName + '-তে বুকিং করতে চাই।');
       const waHref = 'https://wa.me/' + waDigits + '?text=' + defaultMsg;
       document.getElementById('waFloatBtn').href = waHref;
@@ -1261,9 +1567,13 @@
       document.getElementById('footerText').textContent = '© ' + siteSettings.spaName + ' • Gulshan-2, Dhaka • বুকিং: ' + localNum;
 
       document.getElementById('setSpaName').value = siteSettings.spaName;
+      document.getElementById('setOfferText').value = siteSettings.offerText;
       document.getElementById('setTgUrl').value = siteSettings.tgUrl;
       document.getElementById('setWaNum').value = localNum;
+      document.getElementById('setPixelId').value = siteSettings.metaPixelId || '';
 
+      initMetaPixel(siteSettings.metaPixelId);
+      renderPublicPackages();
       if (profilesCache.length) {
         renderPublicGrid();
       }
@@ -1274,8 +1584,10 @@
       if (doc.exists) {
         const d = doc.data();
         if (d.spaName) siteSettings.spaName = d.spaName;
+        if (typeof d.offerText === 'string') siteSettings.offerText = d.offerText;
         if (d.tgUrl) siteSettings.tgUrl = d.tgUrl;
         if (d.waNum) siteSettings.waNum = d.waNum;
+        if (typeof d.metaPixelId === 'string') siteSettings.metaPixelId = d.metaPixelId;
       }
       applySiteSettings();
     }, (err) => {
@@ -1283,11 +1595,29 @@
       applySiteSettings();
     });
 
+    // Filter Buttons
+    document.getElementById('filterAllBtn').addEventListener('click', () => {
+      currentFilter = 'ALL';
+      document.getElementById('filterAllBtn').classList.add('active');
+      document.getElementById('filterAvailBtn').classList.remove('active');
+      renderPublicGrid();
+    });
+    document.getElementById('filterAvailBtn').addEventListener('click', () => {
+      currentFilter = 'AVAILABLE';
+      document.getElementById('filterAvailBtn').classList.add('active');
+      document.getElementById('filterAllBtn').classList.remove('active');
+      renderPublicGrid();
+    });
+
     // Render Public Cards
     function renderPublicGrid() {
       const grid = document.getElementById('cardsGrid');
       const stateBox = document.getElementById('publicStateBox');
       const countBadge = document.getElementById('totalCount');
+      const availProfiles = profilesCache.filter((p) => p.status !== 'BUSY');
+
+      document.getElementById('filterAllBtn').textContent = `সব কালেকশন (${profilesCache.length})`;
+      document.getElementById('filterAvailBtn').textContent = `🟢 শুধু Available (${availProfiles.length})`;
 
       if (!profilesCache.length) {
         grid.style.display = 'none';
@@ -1297,16 +1627,24 @@
         return;
       }
 
+      const displayList = currentFilter === 'AVAILABLE' ? availProfiles : profilesCache;
+      countBadge.textContent = availProfiles.length + ' Available';
+
+      if (!displayList.length) {
+        grid.style.display = 'none';
+        stateBox.style.display = 'block';
+        stateBox.innerHTML = 'এই মুহূর্তে সবাই সেশনে ব্যস্ত আছেন।<br/>পরবর্তী স্লট বুক করতে সরাসরি <b>WhatsApp</b>-এ মেসেজ দিন।';
+        return;
+      }
+
       stateBox.style.display = 'none';
       grid.style.display = 'grid';
-      const availCount = profilesCache.filter(p => p.status !== 'BUSY').length;
-      countBadge.textContent = availCount + ' Available';
 
       const waDigits = normalizeWa(siteSettings.waNum);
       const wmHtml = getWatermarkHtml();
       grid.innerHTML = '';
 
-      profilesCache.forEach((p) => {
+      displayList.forEach((p) => {
         const isBusy = p.status === 'BUSY';
         const waMsg = 'আসসালামু আলাইকুম, আমি ' + p.name + ' (Code: ' + p.code + ')-এর জন্য ' + siteSettings.spaName + '-তে বুকিং করতে চাই।';
         const waUrl = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(waMsg);
@@ -1351,6 +1689,47 @@
       });
     }
 
+    // Reorder Helper (Move Up / Down)
+    async function moveProfile(index, direction) {
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= profilesCache.length) return;
+
+      const reordered = profilesCache.slice();
+      const temp = reordered[index];
+      reordered[index] = reordered[targetIndex];
+      reordered[targetIndex] = temp;
+
+      try {
+        const batch = db.batch();
+        reordered.forEach((item, i) => {
+          batch.update(db.collection('profiles').doc(item.id), { order: i + 1 });
+        });
+        await batch.commit();
+        showToast('✅ সিরিয়াল আপডেট হয়েছে');
+      } catch (e) {
+        alert('সিরিয়াল বদলানো যায়নি: ' + e.message);
+      }
+    }
+
+    // Bulk Status Toggle (All Available / All Busy)
+    async function setAllProfilesStatus(nextStatus) {
+      if (!profilesCache.length) return;
+      if (!confirm(`সব (${profilesCache.length}টি) প্রোফাইল কি একসাথে ${nextStatus} করতে চান?`)) return;
+      try {
+        const batch = db.batch();
+        profilesCache.forEach((p) => {
+          batch.update(db.collection('profiles').doc(p.id), { status: nextStatus });
+        });
+        await batch.commit();
+        showToast(`✅ সব প্রোফাইল এখন ${nextStatus}`);
+      } catch (e) {
+        alert('আপডেট সমস্যা: ' + e.message);
+      }
+    }
+
+    document.getElementById('allAvailBtn').addEventListener('click', () => setAllProfilesStatus('AVAILABLE'));
+    document.getElementById('allBusyBtn').addEventListener('click', () => setAllProfilesStatus('BUSY'));
+
     // Render Admin List
     function renderAdminList() {
       const list = document.getElementById('adminProfilesList');
@@ -1361,7 +1740,7 @@
       }
 
       list.innerHTML = '';
-      profilesCache.forEach((p) => {
+      profilesCache.forEach((p, idx) => {
         const isBusy = p.status === 'BUSY';
         const row = document.createElement('div');
         row.className = 'admin-item';
@@ -1371,21 +1750,21 @@
             <div class="admin-info-top">${escapeHtml(p.name)} <span style="color:#d8b4fe; font-weight:500;">(Code: ${escapeHtml(p.code)})</span></div>
             <div class="admin-info-sub">Age: ${escapeHtml(p.age || '23')} • Height: ${escapeHtml(p.height || '5.4')} • Skin: ${escapeHtml(p.skin || 'Fair')}</div>
             <div class="admin-actions">
-              <button type="button" class="btn-sm btn-purple-sm act-photo">📸 ছবি বদলান</button>
-              <button type="button" class="btn-sm ${isBusy ? 'btn-status-busy' : 'btn-status-avail'} act-status">${isBusy ? 'BUSY (বদলান)' : 'AVAILABLE'}</button>
-              <button type="button" class="btn-sm btn-edit-sm act-edit">✏️ এডিট</button>
+              <button type="button" class="btn-sm btn-purple-sm act-photo">📸 ছবি</button>
+              <button type="button" class="btn-sm ${isBusy ? 'btn-status-busy' : 'btn-status-avail'} act-status">${isBusy ? 'BUSY' : 'AVAILABLE'}</button>
+              <button type="button" class="btn-sm btn-edit-sm act-edit">✏️</button>
+              <button type="button" class="btn-sm btn-move-sm act-up" ${idx === 0 ? 'disabled style="opacity:0.35;"' : ''}>⬆️</button>
+              <button type="button" class="btn-sm btn-move-sm act-down" ${idx === profilesCache.length - 1 ? 'disabled style="opacity:0.35;"' : ''}>⬇️</button>
               <button type="button" class="btn-sm btn-red-sm act-del">🗑️</button>
             </div>
           </div>
         `;
 
-        // 1-Tap Replace Photo
         row.querySelector('.act-photo').addEventListener('click', () => {
           replacingProfileId = p.id;
           document.getElementById('replacePhotoInput').click();
         });
 
-        // 1-Tap Toggle Status
         row.querySelector('.act-status').addEventListener('click', async () => {
           const nextStatus = isBusy ? 'AVAILABLE' : 'BUSY';
           try {
@@ -1396,7 +1775,9 @@
           }
         });
 
-        // Quick Edit Name/Code/Stats
+        row.querySelector('.act-up').addEventListener('click', () => moveProfile(idx, -1));
+        row.querySelector('.act-down').addEventListener('click', () => moveProfile(idx, 1));
+
         row.querySelector('.act-edit').addEventListener('click', async () => {
           const newName = prompt('নতুন নাম লিখুন:', p.name);
           if (newName === null) return;
@@ -1423,7 +1804,6 @@
           }
         });
 
-        // Delete Profile
         row.querySelector('.act-del').addEventListener('click', async () => {
           if (!confirm(p.name + ' (Code: ' + p.code + ')-কে ডিলিট করতে চান?')) return;
           try {
@@ -1451,7 +1831,7 @@
       stateBox.innerHTML = 'ডেটা লোড হতে সমস্যা হচ্ছে। অনুগ্রহ করে Firebase Firestore Rules পাবলিশ করা আছে কি না চেক করুন।<br/><small style="color:#f87171;">' + escapeHtml(err.message) + '</small>';
     });
 
-    // Compress Image via Canvas (~50KB JPEG, guaranteed under Firestore 1MB limit)
+    // Compress Image via Canvas (~50KB JPEG)
     function compressImage(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1595,11 +1975,16 @@
     // Save Site Settings
     document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
       const spaName = document.getElementById('setSpaName').value.trim() || 'রিয়েল সার্ভিস গুলশান স্পা';
+      const offerText = document.getElementById('setOfferText').value.trim();
       const tgUrl = document.getElementById('setTgUrl').value.trim() || 'https://t.me/dailyservicereview';
       const waNum = document.getElementById('setWaNum').value.trim() || '01882168654';
+      const metaPixelId = document.getElementById('setPixelId').value.trim();
 
       try {
-        await db.collection('settings').doc('general').set({ spaName, tgUrl, waNum }, { merge: true });
+        await db.collection('settings').doc('general').set(
+          { spaName, offerText, tgUrl, waNum, metaPixelId },
+          { merge: true }
+        );
         showToast('✅ সাইট সেটিংস আপডেট হয়েছে!');
       } catch (err) {
         alert('সেটিংস সেভ হয়নি: ' + err.message);
@@ -1723,14 +2108,6 @@
         e.preventDefault();
       }
     });
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
   </script>
 </body>
 </html>
