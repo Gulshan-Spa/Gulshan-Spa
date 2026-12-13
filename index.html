@@ -36,7 +36,7 @@
       user-select: text;
     }
     a { text-decoration: none; color: inherit; }
-    button, input, select { font-family: inherit; }
+    button, input, select, textarea { font-family: inherit; }
 
     .spa-wrap {
       max-width: 960px;
@@ -180,6 +180,73 @@
       transition: transform 0.15s;
     }
     .tg-btn:active { transform: scale(0.97); }
+
+    /* Packages / Rate List Card */
+    .pkg-card {
+      background: #170b24;
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+    }
+    .pkg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+    }
+    .pkg-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f5ebff;
+    }
+    .pkg-offer {
+      font-size: 12px;
+      font-weight: 700;
+      color: #150826;
+      background: linear-gradient(90deg, #e9d5ff, #c084fc);
+      padding: 4px 11px;
+      border-radius: 20px;
+    }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .pkg-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+    .pkg-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(168, 85, 247, 0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .pkg-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .pkg-dur {
+      font-size: 12px;
+      color: #b7a6cf;
+      margin-top: 2px;
+    }
+    .pkg-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: #d8b4fe;
+      white-space: nowrap;
+    }
 
     /* Section Heading */
     .sec-head {
@@ -591,6 +658,20 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
+    .pkg-edit-box {
+      background: #0d0617;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .pkg-edit-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #d8b4fe;
+      margin-bottom: 6px;
+    }
+
     .btn-primary {
       width: 100%;
       background: linear-gradient(90deg, #9333ea 0%, #6d28d9 100%);
@@ -794,6 +875,15 @@
       </a>
     </section>
 
+    <!-- Packages / Rate List Section -->
+    <section class="pkg-card" id="packagesSection">
+      <div class="pkg-top">
+        <h2 class="pkg-title">💎 প্যাকেজ ও মূল্য তালিকা</h2>
+        <span class="pkg-offer">আজকের বুকিংয়ে ১০% ডিসকাউন্ট</span>
+      </div>
+      <div class="pkg-grid" id="publicPackageList"></div>
+    </section>
+
     <!-- Collection Section -->
     <div class="sec-head">
       <h1>Book Today Collection</h1>
@@ -922,6 +1012,19 @@
             <div id="adminProfilesList"></div>
           </div>
 
+          <!-- 10 Packages Customizer -->
+          <div class="admin-card-section">
+            <div class="admin-sec-title">
+              <span>💎 ১০টি প্যাকেজ কাস্টমাইজ</span>
+              <span style="font-size:11px; color:#d8b4fe;">নাম • সময় • দাম</span>
+            </div>
+            <p style="font-size:12px; color:#b7a6cf; margin-bottom:10px;">
+              ১০টি প্যাকেজের তথ্য নিজের মতো লিখে সেভ করুন। যে বক্স ফাঁকা রাখবেন, সেটি মূল পেজে লুকানো থাকবে।
+            </p>
+            <div id="adminPackageInputs"></div>
+            <button type="button" id="savePackagesBtn" class="btn-primary">সব প্যাকেজ সেভ করুন</button>
+          </div>
+
           <!-- Site Settings -->
           <div class="admin-card-section">
             <div class="admin-sec-title"><span>⚙️ সাইট সেটিংস (নাম ও লিংক)</span></div>
@@ -976,8 +1079,142 @@
       waDisplay: "01882-168654"
     };
 
+    // Default 10 Packages
+    const defaultPackages = [
+      { name: "প্যাকেজ ০১: ১ ঘন্টা ম্যাসাজ + ২ শট", duration: "১ ঘণ্টা", price: "৬,০০০ টাকা" },
+      { name: "প্যাকেজ ০২: অ্যারোমা অয়েল ম্যাসাজ", duration: "১ ঘণ্টা", price: "৪,৫০০ টাকা" },
+      { name: "প্যাকেজ ০৩: হট স্টোন থেরাপি", duration: "১ ঘণ্টা", price: "৫,০০০ টাকা" },
+      { name: "প্যাকেজ ০৪: ডিপ টিস্যু রিল্যাক্স", duration: "১ ঘণ্টা", price: "৫,৫০০ টাকা" },
+      { name: "প্যাকেজ ০৫: VIP স্পেশাল সেশন", duration: "৯০ মিনিট", price: "৭,৫০০ টাকা" },
+      { name: "প্যাকেজ ০৬: নরমাল সেশন + ১ শট", duration: "৪৫ মিনিট", price: "৪,০০০ টাকা" },
+      { name: "প্যাকেজ ০৭: হেড ও শোল্ডার রিলিফ", duration: "৪০ মিনিট", price: "২,৫০০ টাকা" },
+      { name: "প্যাকেজ ০৮: ফোর-হ্যান্ড প্রিমিয়াম", duration: "১ ঘণ্টা", price: "৮,৫০০ টাকা" },
+      { name: "প্যাকেজ ০৯: প্রাইভেট স্যুট প্যাকেজ", duration: "৯০ মিনিট", price: "১০,০০০ টাকা" },
+      { name: "প্যাকেজ ১০: এক্সপ্রেস রিফ্রেশমেন্ট", duration: "৩০ মিনিট", price: "২,০০০ টাকা" }
+    ];
+
+    let packagesCache = defaultPackages.map((item) => ({ ...item }));
     let profilesCache = [];
     let replacingProfileId = null;
+
+    function normalizePackages(rawList) {
+      const out = [];
+      for (let i = 0; i < 10; i++) {
+        const src = Array.isArray(rawList) && rawList[i] ? rawList[i] : defaultPackages[i];
+        out.push({
+          name: typeof src.name === 'string' ? src.name : defaultPackages[i].name,
+          duration: typeof src.duration === 'string' ? src.duration : '',
+          price: typeof src.price === 'string' ? src.price : ''
+        });
+      }
+      return out;
+    }
+
+    function renderPublicPackages() {
+      const box = document.getElementById('publicPackageList');
+      if (!box) return;
+      const visible = packagesCache.filter((p) => p.name.trim() || p.price.trim());
+      if (!visible.length) {
+        box.innerHTML = '<div class="pkg-row"><span class="pkg-name">বিস্তারিত প্যাকেজ জানতে WhatsApp-এ মেসেজ দিন।</span></div>';
+        return;
+      }
+      box.innerHTML = visible
+        .map(
+          (p) => `
+          <div class="pkg-row">
+            <div>
+              <div class="pkg-name">${escapeHtml(p.name)}</div>
+              ${p.duration.trim() ? `<div class="pkg-dur">${escapeHtml(p.duration)}</div>` : ''}
+            </div>
+            <div class="pkg-price">${escapeHtml(p.price)}</div>
+          </div>`
+        )
+        .join('');
+    }
+
+    function renderAdminPackages() {
+      const wrap = document.getElementById('adminPackageInputs');
+      if (!wrap) return;
+      wrap.innerHTML = packagesCache
+        .map(
+          (p, i) => `
+          <div class="pkg-edit-box">
+            <div class="pkg-edit-num">প্যাকেজ #${i + 1}</div>
+            <input type="text" class="form-input pkg-in-name" data-idx="${i}" value="${escapeHtml(p.name)}" placeholder="প্যাকেজের নাম" style="margin-bottom:6px;" />
+            <div class="grid-2">
+              <input type="text" class="form-input pkg-in-dur" data-idx="${i}" value="${escapeHtml(p.duration)}" placeholder="সময় (যেমন: ১ ঘণ্টা)" />
+              <input type="text" class="form-input pkg-in-price" data-idx="${i}" value="${escapeHtml(p.price)}" placeholder="দাম (যেমন: ৬,০০০ টাকা)" />
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    function collectAdminPackages() {
+      const wrap = document.getElementById('adminPackageInputs');
+      const list = [];
+      for (let i = 0; i < 10; i++) {
+        const n = wrap.querySelector(`.pkg-in-name[data-idx="${i}"]`);
+        const d = wrap.querySelector(`.pkg-in-dur[data-idx="${i}"]`);
+        const pr = wrap.querySelector(`.pkg-in-price[data-idx="${i}"]`);
+        list.push({
+          name: n ? n.value.trim() : '',
+          duration: d ? d.value.trim() : '',
+          price: pr ? pr.value.trim() : ''
+        });
+      }
+      return list;
+    }
+
+    // Load cached packages immediately, then sync from Firestore
+    try {
+      const cachedPkg = JSON.parse(localStorage.getItem('gulshan_spa_10_packages'));
+      if (Array.isArray(cachedPkg)) {
+        packagesCache = normalizePackages(cachedPkg);
+      }
+    } catch (e) {}
+    renderPublicPackages();
+    renderAdminPackages();
+
+    db.collection('settings').doc('packagesList').onSnapshot((doc) => {
+      if (doc.exists && doc.data() && Array.isArray(doc.data().items)) {
+        packagesCache = normalizePackages(doc.data().items);
+        try {
+          localStorage.setItem('gulshan_spa_10_packages', JSON.stringify(packagesCache));
+        } catch (e) {}
+        renderPublicPackages();
+        const adminWrap = document.getElementById('adminPackageInputs');
+        if (adminWrap && !adminWrap.contains(document.activeElement)) {
+          renderAdminPackages();
+        }
+      }
+    }, (err) => {
+      console.warn('Packages read note:', err.message);
+    });
+
+    document.getElementById('savePackagesBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('savePackagesBtn');
+      const nextList = collectAdminPackages();
+      btn.disabled = true;
+      btn.textContent = 'সেভ হচ্ছে...';
+      try {
+        await db.collection('settings').doc('packagesList').set(
+          { items: nextList, updatedAt: Date.now() },
+          { merge: true }
+        );
+        packagesCache = normalizePackages(nextList);
+        try {
+          localStorage.setItem('gulshan_spa_10_packages', JSON.stringify(packagesCache));
+        } catch (e) {}
+        renderPublicPackages();
+        showToast('✅ ১০টি প্যাকেজ আপডেট হয়েছে!');
+      } catch (err) {
+        alert('প্যাকেজ সেভ হয়নি: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'সব প্যাকেজ সেভ করুন';
+      }
+    });
 
     function showToast(msg) {
       const t = document.getElementById('toastMsg');
